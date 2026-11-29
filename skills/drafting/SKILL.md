@@ -27,7 +27,7 @@ Judge what the user understands only from the ledger and what they've said in th
 
 ## Interview
 
-Ask one question per message, because several at once get shallow answers.
+Ask about one decision per message, because several at once get shallow answers. Number the questions through the interview (Q1, Q2, …) so the user can reopen one by its number. Simple factual questions, such as a name or a platform, can go together.
 
 For a decision with real trade-offs, give:
 - why it matters, meaning what changes depending on the answer;

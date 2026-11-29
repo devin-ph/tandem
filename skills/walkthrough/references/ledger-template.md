@@ -12,10 +12,15 @@ what they explain, predict, write, ask, or say they know.
 Notes in memory, documents, past projects and profiles say nothing about what they understand now.
 
 A vague or partial answer moves nothing up. Note what was missing instead.
+A wrong idea is part of not understanding yet: write it in that concept's evidence,
+in the user's words, and keep the status. It's gone only when the user explains that point correctly.
 If the user asks about something recorded as known, or stumbles on it, it isn't known yet:
 move it back to explained.
 
-Keep the evidence short and concrete. -->
+One concept per row, even when the overview grouped several, so each can move on its own.
+Evidence holds only what the user said or did, never what was taught or what you plan to ask next.
+Each row stands alone: write "not mentioned yet", not "same as above".
+Keep the evidence short and concrete, and keep to the sections below so every session reads the file the same way. -->
 
 ## Concepts
 | Concept | Status | Evidence | Where | Date |

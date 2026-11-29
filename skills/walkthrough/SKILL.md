@@ -17,13 +17,15 @@ Don't describe how this workflow runs: no skill names, agents, files or statuses
 
 Where something is uncertain and it matters, say so in a plain sentence.
 
+Number your questions Q1, Q2, … so the user can answer one by its number or come back to it later. Send several together only when each stands on its own, and no more than three; if one answer would give away or change another question, wait for it.
+
 Scale everything to the work. A core slice with new concepts gets the full walkthrough. A small black-box change gets what it does and where to look.
 
 ## Prepare
 
 - **Read the slice file and LEDGER.md.** Outside a tandem slice, work from the change the user points to, or from the last commit.
 - **Get the material for a big core slice.** For a core slice with a sizeable diff, spawn `tandem:explainer` (when subagents are available) for a teaching brief, and save it in the slice file. Otherwise, read the diff yourself.
-- **Aim the questions with the ledger.** Skip what the user has explained well or said they know, and focus on what is new and core.
+- **Aim the questions with the ledger.** Skip what the user has explained well or said they know. Focus on what is new and core, and on any wrong idea noted in the evidence that this change touches.
 
 ## Run
 
@@ -46,7 +48,7 @@ Explaining to a newcomer is also a review. If you reach a line or a choice you c
 
 ## Check
 
-Ask about two questions for core work and one for a black-box change, one question per message. Prefer questions the explanation didn't answer directly:
+Ask about two questions for core work and one for a black-box change. Prefer questions the explanation didn't answer directly:
 - **change:** "to add Y, which file changes?"
 - **break:** "what breaks if we remove this?"
 - **why:** "why is Z needed here?"

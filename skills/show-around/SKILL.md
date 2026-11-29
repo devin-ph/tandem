@@ -17,11 +17,13 @@ Don't describe how this workflow runs: no skill names, steps, files or statuses.
 
 Where something is uncertain and it matters, say so in a plain sentence rather than labelling every point.
 
+Number your questions Q1, Q2, … so the user can answer one by its number or come back to it later. Send several together only when each stands on its own, and no more than three; if one answer would give away or change another question, wait for it.
+
 ## Ground truth first
 
 - **New project or topic.**
   - Start from the user's own documents, if they have any.
-  - Ask only what you can't infer from those documents, one question at a time.
+  - Ask only what you can't infer from those documents.
   - Prefer the user's sources and official docs to memory.
 - **Existing codebase.**
   - Read the README, entry points, config, tests and recent history before explaining anything.
@@ -44,9 +46,9 @@ End by asking the user to explain the project back in their own words.
 
 ## Read their answer carefully
 
-Start from not knowing what the user understands. Notes about them, their documents and their past projects say nothing about what they understand now, so don't assume from them and don't tell the user what they "already know". What the user says they know is taken as known.
+Start from not knowing what the user understands. Notes about them, their documents and their past projects say nothing about what they understand now, so don't assume from them and don't tell the user what they "already know". What the user says they know is taken as known. Their goals, such as presenting the work or using it to find a job, also come only from what they said here or wrote in the material for this work.
 
-Credit only what the answer shows. A concept counts as understood when the user explained it correctly, in their own words. If the summary is vague or skips something important, don't assume they meant the right thing. Ask one concrete follow-up on the weakest point, such as an example or a "what happens if…". Close a gap with a fresh example, not by repeating what you said.
+Credit only what the answer shows. A concept counts as understood when the user explained it correctly, in their own words. If the summary is vague or skips something important, don't assume they meant the right thing. Follow up on the weakest points with concrete questions, such as an example or a "what happens if…". Aim each one at exactly what you said was unclear: if you said it's unclear whether they meant A or B, ask something whose answer tells A from B. A wrong idea counts as not understood yet. Close a gap with a fresh example, not by repeating what you said.
 
 **Done when** the user's own summary covers the problem, the main parts, and what the work is for. If gaps remain after two tries, record them and move on.
 
