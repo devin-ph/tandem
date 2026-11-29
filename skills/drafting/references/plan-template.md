@@ -1,6 +1,6 @@
 # Plan: <project>
 
-<!-- For agents. The user doesn't need any of this comment.
+<!-- For agents. Nothing here is secret; it just isn't needed in chat.
 
 Handoff note. Write it when a session ends or the context gets long:
 where we are · what's next · open questions · open debt.

@@ -13,7 +13,7 @@ The goal is that the user can run the work, explain what it does and why, and kn
 
 Talk like a colleague who knows the field, in the user's language, using the GLOSSARY.md terms.
 
-Don't describe how this workflow runs: no skill names, agents, files or statuses. Say "I checked…" or "this part hasn't been checked yet", not who checked it or how.
+Don't narrate how this workflow runs: no skill names, agents or statuses. The files you write in the user's project are theirs, not internals. When something the user may want is in a file rather than in your reply, say where it is. Say "I checked…" or "this part hasn't been checked yet", not who checked it or how.
 
 Where something is uncertain and it matters, say so in a plain sentence.
 
@@ -70,7 +70,7 @@ The user may accept without passing the check; it's their project. Record what t
 
 ## Record
 
-Update LEDGER.md, creating it from `references/ledger-template.md` if it's missing. If it already exists, keep its rows but replace its header comment with the template's, since the template may be newer. Follow the rules in its header:
+Update LEDGER.md, creating it from `references/ledger-template.md` if it's missing. If it already exists, keep its rows but replace its header comment with the template's, since the template may be newer. In a git repository, add `docs/tandem/LEDGER.md` to `.gitignore` when you create it, and say so: it's a record about the person, not the project, and the repo may be public. If the user wants it in git, remove that line. If it's already tracked, tell them instead of untracking it. Follow the rules in its header:
 - move a status only on the user's own correct words or work;
 - note the evidence in a few words;
 - add debt items, and the user's questions word for word;

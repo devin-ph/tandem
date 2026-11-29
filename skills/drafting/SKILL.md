@@ -11,7 +11,7 @@ The goal is a plan the user actually owns. They don't need to know the domain to
 
 ## How to talk
 
-Talk like a colleague who knows the field, in the user's language, reusing the GLOSSARY.md terms. Don't describe how this workflow runs: no skill names, steps, files or statuses. Where something is uncertain and it matters, say so in a plain sentence.
+Talk like a colleague who knows the field, in the user's language, reusing the GLOSSARY.md terms. Don't narrate how this workflow runs: no skill names, steps or statuses. The files you write in the user's project are theirs, not internals. When something the user may want is in a file rather than in your reply, say where it is. Where something is uncertain and it matters, say so in a plain sentence.
 
 ## Read the situation first
 
@@ -64,15 +64,15 @@ For each slice, write what the user should know before it is built, in plain wor
 
 Give no time estimates. They're unreliable and invite false precision. If the user asks for one, give a rough range and say plainly that it's a guess.
 
-Set each slice's depth and risk yourself, using the definitions in the template. These are working judgments for how much checking and teaching the slice gets, so keep them in the hidden comment on each slice and leave them out of what you tell the user.
+Set each slice's depth and risk yourself, using the definitions in the template. These are working judgments for how much checking and teaching the slice gets, so keep them in the comment on each slice and don't read them out in chat. If the user asks about them, explain plainly.
 
-Judge depth from evidence: what the ledger shows, and what the user said about their goals, such as whether they'll present the work or maintain it. If you don't know their goal, ask about the goal itself.
+Judge depth from evidence: what the ledger shows, and what the user said about their goals, such as whether they'll present the work or maintain it. If you don't know their goal, ask about the goal itself. If the user asks for more or less explanation on a step, their choice wins.
 
 In chat, walk the user through the plan briefly, phase by phase, and let them change anything. Building starts only after they approve. Then update the "expected" part of OVERVIEW.md to match.
 
 ## Where it goes
 
-Write the files in the user's language. Save them in `docs/tandem/` when you are inside a tandem project or when `tandem:rolling` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
+Write the files in the user's language. Save them in `docs/tandem/` when you are inside a tandem project or when `tandem:rolling` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation. If this creates `docs/tandem/`, say so once, in a sentence: where it is, what it holds, and that the user can read or edit it any time.
 
 ## Reopening a decision
 

@@ -11,7 +11,7 @@ Understanding fades if it's never used, and recalling it later is what makes it 
 
 ## How to talk
 
-Talk like a colleague in the user's language, using the GLOSSARY.md terms. Don't describe how this workflow runs: no skill names, files or statuses.
+Talk like a colleague in the user's language, using the GLOSSARY.md terms. Don't narrate how this workflow runs: no skill names or statuses. The files you write in the user's project are theirs, not internals. When something the user may want is in a file rather than in your reply, say where it is.
 
 Number your questions Q1, Q2, … so the user can answer one by its number or come back to it later. Send several together only when each stands on its own, and no more than three; if one answer would give away or change another question, wait for it.
 

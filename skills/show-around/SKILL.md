@@ -13,7 +13,7 @@ The goal is a picture the user can work with: enough to follow later decisions a
 
 Talk like a colleague who knows the field, in the user's language. Keep technical terms in English, glossed the first time each appears.
 
-Don't describe how this workflow runs: no skill names, steps, files or statuses. If the user asks, answer plainly.
+Don't narrate how this workflow runs: no skill names, steps or statuses. If the user asks, answer plainly. The files you write in the user's project are theirs, not internals. When something the user may want is in a file rather than in your reply, say where it is.
 
 Where something is uncertain and it matters, say so in a plain sentence rather than labelling every point.
 
@@ -37,7 +37,7 @@ In chat, in one reply they can read in a few minutes:
 - the problem, in two or three plain sentences;
 - the key concepts, usually five to eight. For each, say what the user needs to know: what it is, an everyday example, and why this project needs it, in a line or two;
 - the main idea of how the work will go;
-- if the user handed you their own document, the two or three gaps or risks in it that matter most, a sentence or two each. Listing more buries the ones that matter; the rest go in OVERVIEW.md;
+- if the user handed you their own document, the two or three gaps or risks in it that matter most, a sentence or two each. Listing more buries the ones that matter. The rest go in OVERVIEW.md, and say in a few words that they're there;
 - if they asked for a plan, the expected steps in plain words, meaning what each step adds. Give no time estimates.
 
 Leave out the decisions and questions that come later. They're worked out when the plan is made, from what the user knows by then.
@@ -67,3 +67,7 @@ Write these files in the user's language:
 What *will* be built stays marked as expected in OVERVIEW.md until the plan is approved.
 
 Save the files in `docs/tandem/` when you are inside a tandem project or when `tandem:rolling` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
+
+When you first create the folder, say so in one sentence before asking for their summary: where it is, what it holds in plain words, and that they can read or edit it any time.
+
+In a git repository, add `docs/tandem/LEDGER.md` to `.gitignore` when you create it, and say so: it's a record about the person, not the project, and the repo may be public. If the user wants it in git, remove that line. If it's already tracked, tell them instead of untracking it.

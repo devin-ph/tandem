@@ -36,14 +36,14 @@ The main thread orchestrates and teaches: it holds the conversation and asks you
 
 ## State
 
-Everything lives in `docs/tandem/` inside your project. The folder belongs to the workflow, so your own docs stay untouched, and any fresh session or agent can pick up from the files. You don't need to open them: everything you need to read comes to you in chat.
+Everything lives in `docs/tandem/` inside your project. The folder belongs to the workflow, so your own docs stay untouched, and any fresh session or agent can pick up from the files. You don't need to open them, since everything you need to read comes to you in chat, but they're yours to read or edit any time. `LEDGER.md` is kept out of git by default, because it's about you rather than the project.
 
 | File | Written by | Holds |
 |---|---|---|
 | `OVERVIEW.md` | show-around | Problem, core concepts, parts and flow, what exists |
 | `GLOSSARY.md` | show-around, updated as you go | One vocabulary for the whole project |
 | `DECISIONS.md` | drafting | Each decision, its reason, rejected options, and whether it was yours, a default, or already in the code |
-| `PLAN.md` | drafting | The slices in plain words, with the agent-only notes (depth, risk) kept in hidden comments |
+| `PLAN.md` | drafting | The slices in plain words, with notes for the agents (depth, risk) kept in comments rather than read out in chat |
 | `slices/NN-*.md` | rolling | Each step's brief, tests, builder and verifier reports, and walkthrough notes |
 | `LEDGER.md` | show-around, walkthrough, pop-quiz | What you understand (with evidence), your comprehension debt, your questions |
 
@@ -56,7 +56,7 @@ Everything lives in `docs/tandem/` inside your project. The folder belongs to th
   - your understanding is judged only from your own responses (what you explain, predict, write, ask, or say you know), never from notes about you or your past projects. What you say you know is taken as known, until you ask about it again.
 
   Everything else is a default the agent adapts to the situation.
-- **No machinery in the conversation.** Replies talk about your project, not about skills, steps, agents or files. Uncertainty is said in plain words where it matters, not stamped on every point.
+- **No machinery in the conversation.** Replies talk about your project, not about skills, steps or agents. You're told once where the files are, and anything changed in your project is said in a line. Uncertainty is said in plain words where it matters, not stamped on every point.
 - **Questions are chosen in the moment.** Nothing is scripted ahead: each question comes from what you've shown you understand and what you've said you care about.
 - **No time estimates.** Plans say what each step adds, not how many weeks it takes.
 - **Reasons, not rules.** Every instruction carries its purpose, so the agent can make the right call in cases the text never mentions.
