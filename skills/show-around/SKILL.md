@@ -57,7 +57,7 @@ Credit only what the answer shows. A concept counts as understood when the user 
 Write these files in the user's language:
 - **OVERVIEW.md**, from `references/overview-template.md`.
 - **GLOSSARY.md**, with one line per term. Later explanations reuse these words, so the user meets one vocabulary instead of five.
-- **LEDGER.md**, from `references/ledger-template.md`. Record:
+- **LEDGER.md**, from `references/ledger-template.md`. If it already exists, keep its rows but replace its header comment with the template's, since the template may be newer. Record:
   - what the user explained correctly;
   - what was covered but not yet explained back;
   - what they said they know.

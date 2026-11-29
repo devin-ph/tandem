@@ -70,7 +70,7 @@ The user may accept without passing the check; it's their project. Record what t
 
 ## Record
 
-Update LEDGER.md, creating it from `references/ledger-template.md` if it's missing. Follow the rules in its header:
+Update LEDGER.md, creating it from `references/ledger-template.md` if it's missing. If it already exists, keep its rows but replace its header comment with the template's, since the template may be newer. Follow the rules in its header:
 - move a status only on the user's own correct words or work;
 - note the evidence in a few words;
 - add debt items, and the user's questions word for word;
