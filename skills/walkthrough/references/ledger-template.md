@@ -26,4 +26,4 @@ What was accepted without being understood, and why it matters. Open items go fi
 - [ ] <concept or slice>: <what isn't understood yet>. Matters because <reason>.
 
 ## The user's questions
-Copy them word for word. They show what is actually unclear.
+Questions the user asks about the content, copied word for word. Task requests and instructions don't belong here. These questions show what is actually unclear.

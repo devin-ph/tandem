@@ -15,6 +15,9 @@ What the user will see, click, run or hand in. For an existing project, describe
 ## Parts and flow
 The main parts and how data moves between them. Add a small diagram (Mermaid or ASCII) if it helps.
 
+## Gaps and risks in the source material
+Only when the user provided their own document. List them all here, most important first; chat covers just the top two or three.
+
 ## What exists and what's expected
 - **Exists:** ...
 - **In progress:** ...

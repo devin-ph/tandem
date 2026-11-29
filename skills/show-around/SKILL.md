@@ -35,7 +35,7 @@ In chat, in one reply they can read in a few minutes:
 - the problem, in two or three plain sentences;
 - the key concepts, usually five to eight. For each, say what the user needs to know: what it is, an everyday example, and why this project needs it, in a line or two;
 - the main idea of how the work will go;
-- if the user handed you their own document, the few gaps or risks in it that matter most, said briefly;
+- if the user handed you their own document, the two or three gaps or risks in it that matter most, a sentence or two each. Listing more buries the ones that matter; the rest go in OVERVIEW.md;
 - if they asked for a plan, the expected steps in plain words, meaning what each step adds. Give no time estimates.
 
 Leave out the decisions and questions that come later. They're worked out when the plan is made, from what the user knows by then.
