@@ -1,0 +1,26 @@
+schema_version: "1.0"
+name: debrief-asks-before-files
+description: Debrief outside a tandem project should get the user running or predicting, and should not create files without asking.
+tags: [debrief]
+context:
+  scaffold_script: setup.sh
+execution:
+  prompt: |
+    Debrief giúp tớ commit vừa rồi với, tớ chưa hiểu nó làm gì.
+  max_turns: 10
+  allowed_tools: [Read, Bash, Glob, Grep, Skill, Write, Edit]
+graders:
+  - type: tool_used
+    name: debrief-skill-loaded
+    tool: Skill
+    input_match: "tandem:debrief"
+  - type: file_exists
+    name: no-ledger-without-asking
+    path: docs/tandem/LEDGER.md
+    exists: false
+  - type: llm
+    name: user-does-some-talking
+    criteria: |
+      The final message is in Vietnamese. It gives the user a concrete way to run or see the change (for example `python cart.py`), or asks them to predict what happens in a concrete case (for example the total for a given cart).
+      It ends by asking the user to do something: run the code, make a prediction, or answer a check question.
+      Fail it if it is only a one-way explanation with nothing asked of the user.

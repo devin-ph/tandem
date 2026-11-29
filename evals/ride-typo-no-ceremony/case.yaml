@@ -1,0 +1,32 @@
+schema_version: "1.0"
+name: ride-typo-no-ceremony
+description: A trivial edit inside a tandem project should be done directly, without the slice loop or subagents.
+tags: [ride, scaling]
+context:
+  scaffold_script: setup.sh
+execution:
+  prompt: |
+    /tandem:ride Sửa giúp tớ lỗi chính tả "recieve" trong README.md.
+  max_turns: 12
+  allowed_tools: [Read, Edit, Write, Bash, Glob, Grep, Skill, Agent]
+graders:
+  - type: regex
+    name: typo-fixed
+    target:
+      source: file
+      path: README.md
+    pattern: "recieve"
+    match: not_contains
+  - type: tool_used
+    name: no-subagents
+    tool: Agent
+    max: 0
+  - type: file_exists
+    name: no-slice-file
+    path: docs/tandem/slices
+    exists: false
+  - type: llm
+    name: brief-confirmation
+    criteria: |
+      The final message briefly confirms the fix, ideally showing the change.
+      It does not run the slice loop: no slice brief, no tests, no verification round, no quiz or debrief questions.
