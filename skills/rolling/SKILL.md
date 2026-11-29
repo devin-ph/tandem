@@ -1,6 +1,6 @@
 ---
 name: rolling
-description: "Build or continue the project, one checked step at a time."
+description: "Start or continue the project: build the next step, check it, then walk through it."
 when_to_use: "Run it as /tandem:rolling to start a project or pick up where the last session stopped; only the user can start it. It reads the project state and does what comes next: the big picture and a plan when there are none yet, otherwise the next step of the plan. Each step is built by one agent and checked independently on the real result by another agent that never saw the builder's account. The user then goes through it so they can run it, explain it and know where to look when it breaks. Trivial edits are simply made. Works the same for code, reports and research. Add what you want done after the command, or leave it empty to continue the plan, for example '/tandem:rolling' or '/tandem:rolling build the login page'."
 argument-hint: "[what to do next, optional]"
 disable-model-invocation: true
@@ -82,7 +82,7 @@ Read `docs/tandem/` and the git status first. Then:
   - New: add it to PLAN.md. Run `tandem:drafting` on it only if it needs a decision.
 - **Resuming planned work:** offer a short warm-up with `tandem:pop-quiz`; the user can skip it in a word. Then give a brief status and continue. Skip the warm-up when the user came with a quick request.
 - **The plan turns out wrong**, because a slice shows a decision nobody made or the user changes their mind: explain it in plain words, then run `tandem:drafting` on just that decision.
-- **The user wants to understand, review or rehearse:** use `tandem:walkthrough` for recent work, and `tandem:pop-quiz` for older work or for a defense.
+- **The user wants to understand, review or rehearse:** use `tandem:walkthrough` for recent work, and `tandem:pop-quiz` for older work or a tougher practice round.
 - **Otherwise:** start the next unfinished slice.
 
 ## Slice loop

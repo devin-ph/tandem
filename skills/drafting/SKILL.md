@@ -1,6 +1,6 @@
 ---
 name: drafting
-description: "Draft and settle the plan, one question at a time."
+description: "Settle the plan together: one decision at a time, with options and a recommended default."
 when_to_use: "Use when the work needs a plan the user actually owns: right after the big picture, when a decision has to be reopened in the middle of a project, or when the user wants to plan something they don't fully understand yet. Interviews the user one decision at a time. Each question says why it matters and gives a few options in plain words plus a recommended default, and every question is chosen from what the user has shown they understand and what they have said they care about. It then writes a plan of small steps that can each be run and shown on their own, walks the user through it, and builds nothing until they approve. It gives no time estimates. Example requests: 'help me plan this', 'grill me on this plan', 'lên kế hoạch giúp tớ', 'hỏi tớ từng câu để chốt kế hoạch', 'chỗ này đổi hướng thì sao'. Not for building (use tandem:rolling)."
 argument-hint: "[what to plan or decide]"
 ---

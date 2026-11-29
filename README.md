@@ -19,7 +19,7 @@ show-around  →  drafting  →  rolling  ──►  each step: tests first → 
 | `/tandem:drafting` | Drafts and settles the plan with you, one decision at a time, each with options and a recommended default | "help me plan this, one question at a time" |
 | `/tandem:rolling` | Starts or continues the project. It works out what comes next and runs the build loop | `/tandem:rolling build the login page` |
 | `/tandem:walkthrough` | Walks you through a change before you accept it: run it, predict, get a short explanation, answer a check | "walk me through the last commit" |
-| `/tandem:pop-quiz` | Warms you up at the start of a session, goes back over weak spots, or rehearses a defense with the AI as examiner | "quiz me, I defend next week" |
+| `/tandem:pop-quiz` | Asks a few questions on earlier work: a warm-up, a pass over weak spots, or a tougher round of reviewer-style questions | "quiz me on this project" |
 
 `rolling` runs only when you call it, so it never takes over unrelated work. The other four skills are also used by `rolling`, and each one works on its own. Every skill has a short description for the `/` menu and a longer `when_to_use` that tells Claude when it fits, with example requests in English and Vietnamese.
 

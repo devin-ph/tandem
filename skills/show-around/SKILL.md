@@ -1,6 +1,6 @@
 ---
 name: show-around
-description: "Get the big picture of a project before you start."
+description: "Tour a new project, codebase or topic: the problem, key concepts and how the work will go."
 when_to_use: "Use before working on something the user knows little about: a new project or topic they only know by name and direction, an unfamiliar codebase, or a new area in the middle of a project. Reads the user's documents or the code first, then explains in chat: the problem in plain words, the five to eight concepts the work rests on (what each one is, an everyday example, and why this project needs it), how the work will roughly go, and the gaps that matter in the user's own document. It ends by asking the user to explain the project back, and records only what they actually showed they understood. Also runs first when tandem:rolling starts a project. Example requests: 'give me the big picture first', 'brief me on this codebase', 'cho tớ cái nhìn tổng quan trước đã', 'tớ chưa biết gì về đề tài này', 'đọc báo cáo này rồi cho tớ biết những điều cần biết'. Not for a change that was just made (use tandem:walkthrough) or for deciding how to do the work (use tandem:drafting)."
 argument-hint: "[project, topic, document or folder]"
 ---

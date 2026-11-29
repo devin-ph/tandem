@@ -1,8 +1,8 @@
 ---
 name: pop-quiz
-description: "Practice what you've learned, or rehearse a defense."
-when_to_use: "Use for short practice on work done earlier in a tandem project. That can be a one- or two-question warm-up at the start of a session, going back over points the user hasn't understood yet, or a rehearsal where the AI plays a strict but fair examiner for a thesis defense, demo, code review or interview. Rehearsal questions are about this project's real decisions and limits, never textbook trivia. It doesn't quiz the user on what they said they already know. Example requests: 'quiz me', 'drill me on this project', 'tuần sau tớ bảo vệ, hỏi thử tớ đi', 'ôn lại giúp tớ', 'giả làm hội đồng hỏi tớ đi'. Not for explaining a fresh change (use tandem:walkthrough)."
-argument-hint: "[topic, or 'defense']"
+description: "Quick practice on earlier work: a few questions to see what stuck and what needs another look."
+when_to_use: "Use for short practice on work done earlier in a tandem project. That can be a one- or two-question warm-up at the start of a session, going back over points the user hasn't understood yet, or a tougher round where the AI asks the hard questions a strict reviewer would ask about this project's real decisions and limits, never textbook trivia. It doesn't quiz the user on what they said they already know. Example requests: 'quiz me', 'test me on this project', 'ask me the hard questions', 'ôn lại giúp tớ', 'hỏi khó tớ thử xem', 'kiểm tra xem tớ còn nhớ gì không'. Not for explaining a fresh change (use tandem:walkthrough)."
+argument-hint: "[topic, optional]"
 ---
 
 # Pop quiz
@@ -25,7 +25,7 @@ Ask one or two questions: one from the last session and one older. Prefer concep
 
 ## Pay down debt
 
-Offer a session on debt when several items are open, or before a defense or demo. Take one item at a time:
+Offer a session on debt when several items are open, or when the user asks for it. Take one item at a time:
 1. Re-explain it differently from last time: a concrete example, a contrast between two cases, a faded example, or a small diagram.
 2. Ask one question that needs it.
 3. Close the item only on a correct answer.
