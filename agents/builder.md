@@ -1,11 +1,11 @@
 ---
 name: builder
 description: |
-  Implements one tandem slice from its slice file and reports what it did. Use only when tandem:ride hands over a briefed slice to build, or a failed slice to fix.
+  Implements one tandem slice from its slice file and reports what it did. Use only when tandem:rolling hands over a briefed slice to build, or a failed slice to fix.
 
   <example>
-  Context: tandem:ride has written docs/tandem/slices/03-login-form.md, and the tests for it fail as expected.
-  user: "/tandem:ride"
+  Context: tandem:rolling has written docs/tandem/slices/03-login-form.md, and the tests for it fail as expected.
+  user: "/tandem:rolling"
   assistant: "Slice 03 is briefed and its tests are red. I'll hand it to the tandem:builder agent."
   <commentary>
   A briefed slice is ready to implement. The builder works from the slice file, not from the conversation.

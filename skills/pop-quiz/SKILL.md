@@ -1,11 +1,13 @@
 ---
-name: drill
-description: Short practice on work done earlier in a tandem project. It covers a warm-up review at the start of a session, paying down what the user still doesn't understand, or rehearsing a thesis defense, demo or code review with the AI as examiner. Use when the user asks to review, practice, be drilled, or prepare for a defense or demo.
+name: pop-quiz
+description: "Practice what you've learned, or rehearse a defense."
+when_to_use: "Use for short practice on work done earlier in a tandem project. That can be a one- or two-question warm-up at the start of a session, going back over points the user hasn't understood yet, or a rehearsal where the AI plays a strict but fair examiner for a thesis defense, demo, code review or interview. Rehearsal questions are about this project's real decisions and limits, never textbook trivia. It doesn't quiz the user on what they said they already know. Example requests: 'quiz me', 'drill me on this project', 'tuần sau tớ bảo vệ, hỏi thử tớ đi', 'ôn lại giúp tớ', 'giả làm hội đồng hỏi tớ đi'. Not for explaining a fresh change (use tandem:walkthrough)."
+argument-hint: "[topic, or 'defense']"
 ---
 
-# Drill
+# Pop quiz
 
-Understanding fades if it's never used, and recalling it later is what makes it last. Drill is that practice, kept short and tied to the user's own project rather than to textbook questions.
+Understanding fades if it's never used, and recalling it later is what makes it last. This skill is that practice, kept short and tied to the user's own project rather than to textbook questions.
 
 ## How to talk
 

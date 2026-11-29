@@ -1,9 +1,11 @@
 ---
-name: align
-description: Interviews the user one decision at a time until the plan is settled, choosing each question from what they actually understand and what they've said, then writes a slice plan. Use when starting work after a brief, when a decision has to be reopened mid-project, or when the user asks to plan, or to be grilled on, something they don't fully know yet.
+name: drafting
+description: "Draft and settle the plan, one question at a time."
+when_to_use: "Use when the work needs a plan the user actually owns: right after the big picture, when a decision has to be reopened in the middle of a project, or when the user wants to plan something they don't fully understand yet. Interviews the user one decision at a time. Each question says why it matters and gives a few options in plain words plus a recommended default, and every question is chosen from what the user has shown they understand and what they have said they care about. It then writes a plan of small steps that can each be run and shown on their own, walks the user through it, and builds nothing until they approve. It gives no time estimates. Example requests: 'help me plan this', 'grill me on this plan', 'lên kế hoạch giúp tớ', 'hỏi tớ từng câu để chốt kế hoạch', 'chỗ này đổi hướng thì sao'. Not for building (use tandem:rolling)."
+argument-hint: "[what to plan or decide]"
 ---
 
-# Align
+# Drafting
 
 The goal is a plan the user actually owns. They don't need to know the domain to own the decisions. They need each decision explained well enough to choose, and a sensible default when they can't.
 
@@ -70,7 +72,7 @@ In chat, walk the user through the plan briefly, phase by phase, and let them ch
 
 ## Where it goes
 
-Write the files in the user's language. Save them in `docs/tandem/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
+Write the files in the user's language. Save them in `docs/tandem/` when you are inside a tandem project or when `tandem:rolling` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
 
 ## Reopening a decision
 

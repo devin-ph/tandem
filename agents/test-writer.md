@@ -1,7 +1,7 @@
 ---
 name: test-writer
 description: |
-  Turns a tandem slice's acceptance criteria into tests or a scripted check before any implementation exists, and confirms they fail for the right reason. Use only when tandem:ride prepares a medium- or high-risk slice.
+  Turns a tandem slice's acceptance criteria into tests or a scripted check before any implementation exists, and confirms they fail for the right reason. Use only when tandem:rolling prepares a medium- or high-risk slice.
 
   <example>
   Context: Slice 04 (saving orders) is medium risk, and its slice file has just been written.

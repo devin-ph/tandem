@@ -1,7 +1,7 @@
 ---
 name: verifier
 description: |
-  Independently checks a built tandem slice against its acceptance criteria on the real artifact, and returns PASS, FAIL or BLOCKED. It has no edit tools. Use only when tandem:ride needs a slice verified.
+  Independently checks a built tandem slice against its acceptance criteria on the real artifact, and returns PASS, FAIL or BLOCKED. It has no edit tools. Use only when tandem:rolling needs a slice verified.
 
   <example>
   Context: The builder has finished slice 03 of a tandem project.

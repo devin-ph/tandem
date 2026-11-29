@@ -1,10 +1,12 @@
 ---
-name: ride
-description: Runs a project in tandem with the user. The AI plans, builds and verifies in small slices; the user keeps the decisions and the understanding. Use when the user runs /tandem:ride to start or resume work, or asks to continue a tandem project (one with docs/tandem/).
+name: rolling
+description: "Build or continue the project, one checked step at a time."
+when_to_use: "Run it as /tandem:rolling to start a project or pick up where the last session stopped; only the user can start it. It reads the project state and does what comes next: the big picture and a plan when there are none yet, otherwise the next step of the plan. Each step is built by one agent and checked independently on the real result by another agent that never saw the builder's account. The user then goes through it so they can run it, explain it and know where to look when it breaks. Trivial edits are simply made. Works the same for code, reports and research. Add what you want done after the command, or leave it empty to continue the plan, for example '/tandem:rolling' or '/tandem:rolling build the login page'."
+argument-hint: "[what to do next, optional]"
 disable-model-invocation: true
 ---
 
-# Ride
+# Rolling
 
 Tandem has two deliverables. The first is work that is verifiably done. The second is a user who understands that work well enough to run it, explain it, and know where to look when it breaks. When something isn't covered here, decide by asking: *what will the user understand after this step, and what shows the work is done?*
 
@@ -73,14 +75,14 @@ These files are the only source of truth about where the project stands. If anot
 
 Read `docs/tandem/` and the git status first. Then:
 
-- **No project yet:** run `tandem:brief`, then `tandem:align`. If the user only wants one small change in an existing repo, keep it light: brief only the area being touched, and plan a single slice.
+- **No project yet:** run `tandem:show-around`, then `tandem:drafting`. If the user only wants one small change in an existing repo, keep it light: brief only the area being touched, and plan a single slice.
 - **The user came with a specific request:** handle it first.
   - Trivial: just do it.
   - Already in the plan: run that slice.
-  - New: add it to PLAN.md. Run `tandem:align` on it only if it needs a decision.
-- **Resuming planned work:** offer a short warm-up with `tandem:drill`; the user can skip it in a word. Then give a brief status and continue. Skip the warm-up when the user came with a quick request.
-- **The plan turns out wrong**, because a slice shows a decision nobody made or the user changes their mind: explain it in plain words, then run `tandem:align` on just that decision.
-- **The user wants to understand, review or rehearse:** use `tandem:debrief` for recent work, and `tandem:drill` for older work or for a defense.
+  - New: add it to PLAN.md. Run `tandem:drafting` on it only if it needs a decision.
+- **Resuming planned work:** offer a short warm-up with `tandem:pop-quiz`; the user can skip it in a word. Then give a brief status and continue. Skip the warm-up when the user came with a quick request.
+- **The plan turns out wrong**, because a slice shows a decision nobody made or the user changes their mind: explain it in plain words, then run `tandem:drafting` on just that decision.
+- **The user wants to understand, review or rehearse:** use `tandem:walkthrough` for recent work, and `tandem:pop-quiz` for older work or for a defense.
 - **Otherwise:** start the next unfinished slice.
 
 ## Slice loop
@@ -96,7 +98,7 @@ Read `docs/tandem/` and the git status first. Then:
 5. **Handle the verdict.**
    - **FAIL:** a fresh builder fixes the problem from the findings, then a new verifier checks again. By default, after two failed rounds, stop and explain the problem to the user with options.
    - **BLOCKED:** tell the user what couldn't be checked. They can check it by hand or accept the slice as unverified.
-6. **Debrief.** Run `tandem:debrief` on the slice. Consecutive small black-box slices can share one debrief.
+6. **Walk through it.** Run `tandem:walkthrough` on the slice. Consecutive small black-box slices can share one walkthrough.
 7. **Close.** The slice is done when commitment 1 is met and the user has either accepted it or left the gap recorded as debt.
    - Mark the slice done in PLAN.md.
    - Update OVERVIEW.md and GLOSSARY.md if the structure or vocabulary changed.

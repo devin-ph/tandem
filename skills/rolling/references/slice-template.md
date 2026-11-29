@@ -21,5 +21,5 @@ Each criterion with its evidence (measured / inferred / guess) · full suite res
 ## Teaching brief
 From `tandem:explainer`, when one was made.
 
-## Debrief
+## Walkthrough
 Accepted | accepted with debt (see LEDGER.md) · steps skipped, if any.

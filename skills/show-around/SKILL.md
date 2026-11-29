@@ -1,9 +1,11 @@
 ---
-name: brief
-description: Gives the user a clear picture of a project they know little about (the problem, the ideas it rests on, how it will roughly go) and finds out what they actually understand. It works for a new project or topic, an unfamiliar codebase, or a new area mid-project. Use when the user asks to be briefed or oriented, or wants the big picture first, and when tandem:ride starts a project.
+name: show-around
+description: "Get the big picture of a project before you start."
+when_to_use: "Use before working on something the user knows little about: a new project or topic they only know by name and direction, an unfamiliar codebase, or a new area in the middle of a project. Reads the user's documents or the code first, then explains in chat: the problem in plain words, the five to eight concepts the work rests on (what each one is, an everyday example, and why this project needs it), how the work will roughly go, and the gaps that matter in the user's own document. It ends by asking the user to explain the project back, and records only what they actually showed they understood. Also runs first when tandem:rolling starts a project. Example requests: 'give me the big picture first', 'brief me on this codebase', 'cho tớ cái nhìn tổng quan trước đã', 'tớ chưa biết gì về đề tài này', 'đọc báo cáo này rồi cho tớ biết những điều cần biết'. Not for a change that was just made (use tandem:walkthrough) or for deciding how to do the work (use tandem:drafting)."
+argument-hint: "[project, topic, document or folder]"
 ---
 
-# Brief
+# Show around
 
 The goal is a picture the user can work with: enough to follow later decisions and to ask their own questions. Clear and complete at the surface beats deep and partial, because depth comes slice by slice.
 
@@ -62,4 +64,4 @@ Write these files in the user's language:
 
 What *will* be built stays marked as expected in OVERVIEW.md until the plan is approved.
 
-Save the files in `docs/tandem/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
+Save the files in `docs/tandem/` when you are inside a tandem project or when `tandem:rolling` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.

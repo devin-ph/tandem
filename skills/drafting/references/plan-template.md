@@ -16,8 +16,8 @@ Risk is judged by what breaks if the slice is wrong:
   For non-code work, "tests first" means a checklist of what the artifact must contain.
 
 Depth:
-  core:      the slice uses the key concepts; full debrief.
-  black box: config, glue, boilerplate; short debrief.
+  core:      the slice uses the key concepts; full walkthrough.
+  black box: config, glue, boilerplate; short walkthrough.
 -->
 
 ## 01. <name> [ ] todo / [x] done

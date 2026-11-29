@@ -1,9 +1,11 @@
 ---
-name: debrief
-description: Helps the user understand a piece of AI-made work before accepting it, then records what they actually understood. The user runs it, predicts what happens, gets a short explanation, and answers a check question. Use after a verified tandem slice, or when the user asks to understand, walk through or debrief a recent change.
+name: walkthrough
+description: "Walk through a recent change until you can explain it."
+when_to_use: "Use after a step has been built and checked, or whenever the user wants to understand a change before accepting it: a commit, a diff, or a file the AI just wrote. The user runs it first and predicts what will happen in a concrete case. They then get a short explanation that follows one real input through the code and says why it was done this way, and answer a question or two. Anything the explanation can't justify is raised as a problem instead of being smoothed over. It records what the user understood and what they chose to leave for later. Example requests: 'walk me through the last commit', 'what did you just change and why', 'giải thích phần vừa làm cho tớ', 'tớ chưa hiểu commit này làm gì', 'cái này chạy thế nào'. Not for a first look at a whole project (use tandem:show-around)."
+argument-hint: "[change, commit or file, optional]"
 ---
 
-# Debrief
+# Walkthrough
 
 The goal is that the user can run the work, explain what it does and why, and knows where to look when it breaks. This should take a few minutes, not a lecture. Reading an explanation feels like understanding; predicting and explaining is what actually builds it, so the user does some of the talking.
 
@@ -15,7 +17,7 @@ Don't describe how this workflow runs: no skill names, agents, files or statuses
 
 Where something is uncertain and it matters, say so in a plain sentence.
 
-Scale everything to the work. A core slice with new concepts gets the full debrief. A small black-box change gets what it does and where to look.
+Scale everything to the work. A core slice with new concepts gets the full walkthrough. A small black-box change gets what it does and where to look.
 
 ## Prepare
 

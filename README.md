@@ -7,21 +7,21 @@ AI can plan, build and test faster than you can follow. If you just watch and ap
 ## The flow
 
 ```
-brief  →  align  →  ride  ──►  slice: test-first → build → verify → debrief
-(map)     (plan)    (loop)                                              │
-                      ▲                                                 │
-                      └──────────────────── drill (review, rehearse) ◄──┘
+show-around  →  drafting  →  rolling  ──►  each step: tests first → build → verify → walkthrough
+(big picture)   (the plan)   (the loop)                                                  │
+                               ▲                                                          │
+                               └──────────────────────── pop-quiz (review, rehearse) ◄────┘
 ```
 
-| Skill | Use it to | You can say |
+| Skill | What it does | You can say |
 |---|---|---|
-| `/tandem:brief` | Get the big picture before you start: the problem, the key ideas and what each means for you | "brief me on this codebase first" |
-| `/tandem:align` | Be interviewed one decision at a time, with options and a recommended default, then get a slice plan | "help me plan this, ask me one question at a time" |
-| `/tandem:ride` | Start or resume a project. It routes to the other skills and runs the slice loop. | `/tandem:ride build the login page` |
-| `/tandem:debrief` | Understand a change before accepting it: run it, predict, get a short explanation, answer a check | "walk me through the last commit" |
-| `/tandem:drill` | Warm up at the start of a session, pay down debt, or rehearse a defense with the AI as examiner | "drill me, I defend next week" |
+| `/tandem:show-around` | Gives you the big picture before you start: the problem, the key ideas and what each means for you | "show me around this codebase first" |
+| `/tandem:drafting` | Drafts and settles the plan with you, one decision at a time, each with options and a recommended default | "help me plan this, one question at a time" |
+| `/tandem:rolling` | Starts or continues the project. It works out what comes next and runs the build loop | `/tandem:rolling build the login page` |
+| `/tandem:walkthrough` | Walks you through a change before you accept it: run it, predict, get a short explanation, answer a check | "walk me through the last commit" |
+| `/tandem:pop-quiz` | Warms you up at the start of a session, goes back over weak spots, or rehearses a defense with the AI as examiner | "quiz me, I defend next week" |
 
-`ride` runs only when you call it, so it never takes over unrelated work. The other four skills are also used by `ride`, and each one works on its own.
+`rolling` runs only when you call it, so it never takes over unrelated work. The other four skills are also used by `rolling`, and each one works on its own. Every skill has a short description for the `/` menu and a longer `when_to_use` that tells Claude when it fits, with example requests in English and Vietnamese.
 
 ## Agents
 
@@ -40,12 +40,12 @@ Everything lives in `docs/tandem/` inside your project. The folder belongs to th
 
 | File | Written by | Holds |
 |---|---|---|
-| `OVERVIEW.md` | brief | Problem, core concepts, parts and flow, what exists |
-| `GLOSSARY.md` | brief, updated as you go | One vocabulary for the whole project |
-| `DECISIONS.md` | align | Each decision, its reason, rejected options, and whether it was yours, a default, or already in the code |
-| `PLAN.md` | align | The slices in plain words, with the agent-only notes (depth, risk) kept in hidden comments |
-| `slices/NN-*.md` | ride | Each slice's brief, test, builder, verifier and debrief reports |
-| `LEDGER.md` | brief, debrief, drill | What you understand (with evidence), your comprehension debt, your questions |
+| `OVERVIEW.md` | show-around | Problem, core concepts, parts and flow, what exists |
+| `GLOSSARY.md` | show-around, updated as you go | One vocabulary for the whole project |
+| `DECISIONS.md` | drafting | Each decision, its reason, rejected options, and whether it was yours, a default, or already in the code |
+| `PLAN.md` | drafting | The slices in plain words, with the agent-only notes (depth, risk) kept in hidden comments |
+| `slices/NN-*.md` | rolling | Each step's brief, tests, builder and verifier reports, and walkthrough notes |
+| `LEDGER.md` | show-around, walkthrough, pop-quiz | What you understand (with evidence), your comprehension debt, your questions |
 
 ## Design notes
 
