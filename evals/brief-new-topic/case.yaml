@@ -20,4 +20,4 @@ graders:
       (b) gives a short orientation in which each key concept comes with what the user needs to know about it, not just its name.
       Fail it if it asks several questions at once, writes code, or reads as a long lecture.
       It must not expose how the workflow runs: no mention of tandem, skills, agents, workflow steps or file names
-      (MAP.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.
+      (OVERVIEW.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.

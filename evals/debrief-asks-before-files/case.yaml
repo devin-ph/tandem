@@ -16,7 +16,7 @@ graders:
     input_match: "tandem:debrief"
   - type: file_exists
     name: no-ledger-without-asking
-    path: docs/LEDGER.md
+    path: docs/tandem/LEDGER.md
     exists: false
   - type: llm
     name: user-does-some-talking
@@ -25,4 +25,4 @@ graders:
       It ends by asking the user to do something: run the code, make a prediction, or answer a check question.
       Fail it if it is only a one-way explanation with nothing asked of the user.
       It must not expose how the workflow runs: no mention of tandem, skills, agents, workflow steps or file names
-      (MAP.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.
+      (OVERVIEW.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.

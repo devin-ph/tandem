@@ -19,7 +19,7 @@ An answer counts when it is correct and specific. A vague answer, or one that is
 
 ## Warm-up (start of a session)
 
-Ask one or two questions: one from the last session and one older. Prefer concepts the user hasn't yet explained back, and open debt. The user can skip the warm-up in a word; it's a warm-up, not a gate.
+Ask one or two questions: one from the last session and one older. Prefer concepts the user hasn't yet explained back, and open debt. Don't quiz them on what they said they know. The user can skip the warm-up in a word; it's a warm-up, not a gate.
 
 ## Pay down debt
 

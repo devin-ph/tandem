@@ -21,7 +21,7 @@ Scale everything to the work. A core slice with new concepts gets the full debri
 
 - **Read the slice file and LEDGER.md.** Outside a tandem slice, work from the change the user points to, or from the last commit.
 - **Get the material for a big core slice.** For a core slice with a sizeable diff, spawn `tandem:explainer` (when subagents are available) for a teaching brief, and save it in the slice file. Otherwise, read the diff yourself.
-- **Aim the questions with the ledger.** Ask less about what the user has already explained well, and more about what is new and core.
+- **Aim the questions with the ledger.** Skip what the user has explained well or said they know, and focus on what is new and core.
 
 ## Run
 
@@ -69,7 +69,8 @@ The user may accept without passing the check; it's their project. Record what t
 Update LEDGER.md, creating it from `references/ledger-template.md` if it's missing. Follow the rules in its header:
 - move a status only on the user's own correct words or work;
 - note the evidence in a few words;
-- add debt items, and the user's questions word for word.
+- add debt items, and the user's questions word for word;
+- if the user asks about something recorded as known, it isn't known yet, so move it back.
 
 In the slice file, note whether the work was accepted or accepted with debt, and what was skipped.
 

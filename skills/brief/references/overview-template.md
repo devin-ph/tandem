@@ -1,4 +1,4 @@
-# Map: <project or area>
+# Overview: <project or area>
 
 _Updated: <date> · Draft until the plan is approved_
 

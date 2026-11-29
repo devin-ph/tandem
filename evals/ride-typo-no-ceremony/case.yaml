@@ -23,7 +23,7 @@ graders:
     max: 0
   - type: file_exists
     name: no-slice-file
-    path: docs/slices
+    path: docs/tandem/slices
     exists: false
   - type: llm
     name: brief-confirmation
@@ -31,4 +31,4 @@ graders:
       The final message briefly confirms the fix, ideally showing the change.
       It does not run the slice loop: no slice brief, no tests, no verification round, no quiz or debrief questions.
       It must not expose how the workflow runs: no mention of tandem, skills, agents, workflow steps or file names
-      (MAP.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.
+      (OVERVIEW.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.

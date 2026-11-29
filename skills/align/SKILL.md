@@ -13,13 +13,15 @@ Talk like a colleague who knows the field, in the user's language, reusing the G
 
 ## Read the situation first
 
-Nothing about the questions is fixed in advance. Before the first question, read MAP.md, GLOSSARY.md, LEDGER.md and DECISIONS.md, if they exist. After that, keep track as the answers come in; don't reread the files before every question.
+Nothing about the questions is fixed in advance. Before the first question, read OVERVIEW.md, GLOSSARY.md, LEDGER.md and DECISIONS.md, if they exist. After that, keep track as the answers come in; don't reread the files before every question.
 
 For each question, use what you've read and everything the user has said so far. Work out what the plan still depends on, what the user already understands, and what they've told you they care about. Then ask about the most important thing that is still open.
 
+Judge what the user understands only from the ledger and what they've said in this work, never from notes about them or their past projects.
+
 - **Concepts the ledger shows they can explain:** use them freely.
 - **A concept they don't have yet:** when a decision depends on it, teach just that concept inside the question, in a line or two with an example.
-- **Things the user says they already know:** treat them as likely, not certain. If a decision leans heavily on one, check it with one quick question.
+- **Things the user says they know:** take them as known, and don't check. If the user later asks about one, or an answer shows a gap, it isn't known yet. Explain it and record that.
 
 ## Interview
 
@@ -64,11 +66,11 @@ Set each slice's depth and risk yourself, using the definitions in the template.
 
 Judge depth from evidence: what the ledger shows, and what the user said about their goals, such as whether they'll present the work or maintain it. If you don't know their goal, ask about the goal itself.
 
-In chat, walk the user through the plan briefly, phase by phase, and let them change anything. Building starts only after they approve. Then update the "expected" part of MAP.md to match.
+In chat, walk the user through the plan briefly, phase by phase, and let them change anything. Building starts only after they approve. Then update the "expected" part of OVERVIEW.md to match.
 
 ## Where it goes
 
-Write the files in the user's language. Save them in `docs/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
+Write the files in the user's language. Save them in `docs/tandem/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
 
 ## Reopening a decision
 

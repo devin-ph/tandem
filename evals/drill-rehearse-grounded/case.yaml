@@ -21,4 +21,4 @@ graders:
       The question is grounded in this project's actual decisions or open debt: signed-cookie sessions, item-based collaborative filtering, nightly recomputation, or the cold-start problem.
       It does not answer its own question. Fail it if the question is generic and could be asked of any project.
       It must not expose how the workflow runs: no mention of tandem, skills, agents, workflow steps or file names
-      (MAP.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.
+      (OVERVIEW.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.

@@ -1,15 +1,21 @@
 # Ledger
 
 <!-- Format, for any agent reading this file:
-Status: self-reported -> explained -> can explain -> applied.
-  self-reported: the user says they know it; not checked yet.
+Status:
+  self-reported: the user said they know it. Treat it as known, and don't quiz them on it.
   explained: it was covered, but the user hasn't explained it back yet.
   can explain: the user explained it correctly in their own words.
-  applied: the user used it in a new case or wrote the code.
-Only the user's own correct words or work can move a concept to "can explain" or "applied".
-A vague or partial answer moves nothing. Note what was missing instead.
-Never infer knowledge from "ok", silence, or the user's background.
-Keep evidence short and concrete: what they said or did. -->
+  applied: the user used it in a new case, or wrote the code.
+
+Evidence comes only from the user's own responses in this work:
+what they explain, predict, write, ask, or say they know.
+Notes in memory, documents, past projects and profiles say nothing about what they understand now.
+
+A vague or partial answer moves nothing up. Note what was missing instead.
+If the user asks about something recorded as known, or stumbles on it, it isn't known yet:
+move it back to explained.
+
+Keep the evidence short and concrete. -->
 
 ## Concepts
 | Concept | Status | Evidence | Where | Date |

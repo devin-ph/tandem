@@ -1,6 +1,6 @@
 ---
 name: ride
-description: Runs a project in tandem with the user. The AI plans, builds and verifies in small slices; the user keeps the decisions and the understanding. Use when the user runs /tandem:ride to start or resume work, or asks to continue a tandem project (one with docs/LEDGER.md).
+description: Runs a project in tandem with the user. The AI plans, builds and verifies in small slices; the user keeps the decisions and the understanding. Use when the user runs /tandem:ride to start or resume work, or asks to continue a tandem project (one with docs/tandem/).
 disable-model-invocation: true
 ---
 
@@ -27,7 +27,10 @@ These four always hold. Everything else is a default you adapt to the task.
    - If the user skips verification, the slice stays unverified, not done.
 2. **Tests written first are the requirement.** Nobody edits them to make the build pass. If one looks wrong, raise it with the user. If they agree, a fresh `tandem:test-writer` fixes it.
 3. **Ask before anything irreversible or outside the project.** That covers deleting or migrating data, pushing, installing system packages, and spending money.
-4. **Understanding is recorded only from what the user showed:** their own correct explanation, a right prediction, or code they wrote. A vague answer, an "ok", silence or their background is not evidence.
+4. **Understanding is judged only from the user's own responses in this work:** what they explain, predict, write or ask, and what they say they know.
+   - Nothing else counts: memory notes, documents, past projects or their profile. Having done something isn't the same as knowing it or still remembering it.
+   - What the user says they know is taken as known, and they aren't quizzed on it.
+   - If they later ask about it, or stumble on it, it isn't known yet. Explain it and record that.
 
 Scale the ceremony to the stakes. A trivial edit (a typo, copy, formatting) is not a slice: make it, show the change, and you're done. When the user wants to go faster or skip a step, do it, and note in the slice file what was skipped.
 
@@ -51,22 +54,24 @@ For non-code work (a report, a dataset, research):
 - "tests first" means a checklist of what the artifact must contain;
 - verification means checking each claim against its source.
 
-## State: `docs/`
+## State: `docs/tandem/`
 
 | File | Holds |
 |---|---|
-| `MAP.md` | The map of the project |
+| `OVERVIEW.md` | The project at a glance |
 | `GLOSSARY.md` | The shared vocabulary |
 | `DECISIONS.md` | Decisions made and why |
 | `PLAN.md` | The slices and their tiers |
-| `LEDGER.md` | What the user has shown they understand |
+| `LEDGER.md` | What the user understands, and how we know |
 | `slices/NN-<name>.md` | One file per slice |
 
-A tandem project is one that has `docs/LEDGER.md`. If `docs/` already holds a file with one of these names that tandem didn't write, ask before you touch it. Create each file the first time it's needed.
+A tandem project is one that has `docs/tandem/`. The folder belongs to this workflow, so the other docs in the project stay untouched. Create each file the first time it's needed.
+
+These files are the only source of truth about where the project stands. If another note disagrees, such as a memory entry or an older summary, follow the files. Don't copy project state into other memory, because two copies drift apart.
 
 ## Where to start
 
-Read `docs/` and the git status first. Then:
+Read `docs/tandem/` and the git status first. Then:
 
 - **No project yet:** run `tandem:brief`, then `tandem:align`. If the user only wants one small change in an existing repo, keep it light: brief only the area being touched, and plan a single slice.
 - **The user came with a specific request:** handle it first.
@@ -94,7 +99,7 @@ Read `docs/` and the git status first. Then:
 6. **Debrief.** Run `tandem:debrief` on the slice. Consecutive small black-box slices can share one debrief.
 7. **Close.** The slice is done when commitment 1 is met and the user has either accepted it or left the gap recorded as debt.
    - Mark the slice done in PLAN.md.
-   - Update MAP.md and GLOSSARY.md if the structure or vocabulary changed.
+   - Update OVERVIEW.md and GLOSSARY.md if the structure or vocabulary changed.
    - Commit, if the user agreed to commits.
    - If the session has grown long, write a handoff note at the top of PLAN.md, then suggest continuing in a fresh session so quality stays up.
 

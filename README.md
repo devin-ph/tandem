@@ -36,11 +36,11 @@ The main thread orchestrates and teaches: it holds the conversation and asks you
 
 ## State
 
-Everything lives in `docs/` inside your project, so any fresh session or agent can pick up from the files. You don't need to open them: everything you need to read comes to you in chat. A project counts as a tandem project once `docs/LEDGER.md` exists.
+Everything lives in `docs/tandem/` inside your project. The folder belongs to the workflow, so your own docs stay untouched, and any fresh session or agent can pick up from the files. You don't need to open them: everything you need to read comes to you in chat.
 
 | File | Written by | Holds |
 |---|---|---|
-| `MAP.md` | brief | Problem, core concepts, parts and flow, what exists |
+| `OVERVIEW.md` | brief | Problem, core concepts, parts and flow, what exists |
 | `GLOSSARY.md` | brief, updated as you go | One vocabulary for the whole project |
 | `DECISIONS.md` | align | Each decision, its reason, rejected options, and whether it was yours, a default, or already in the code |
 | `PLAN.md` | align | The slices in plain words, with the agent-only notes (depth, risk) kept in hidden comments |
@@ -53,7 +53,7 @@ Everything lives in `docs/` inside your project, so any fresh session or agent c
   - done needs independent evidence;
   - pre-written tests are the requirement;
   - nothing irreversible happens without asking;
-  - your understanding is recorded only from what you showed. A vague answer, an "ok" or silence never counts.
+  - your understanding is judged only from your own responses (what you explain, predict, write, ask, or say you know), never from notes about you or your past projects. What you say you know is taken as known, until you ask about it again.
 
   Everything else is a default the agent adapts to the situation.
 - **No machinery in the conversation.** Replies talk about your project, not about skills, steps, agents or files. Uncertainty is said in plain words where it matters, not stamped on every point.

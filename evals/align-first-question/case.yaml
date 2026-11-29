@@ -20,4 +20,4 @@ graders:
       A simple factual question (such as who will use the app) may be asked plainly.
       Fail it if it asks several questions at once, presents a full plan, writes code, or gives time estimates.
       It must not expose how the workflow runs: no mention of tandem, skills, agents, workflow steps or file names
-      (MAP.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.
+      (OVERVIEW.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.

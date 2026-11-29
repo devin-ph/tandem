@@ -42,6 +42,8 @@ End by asking the user to explain the project back in their own words.
 
 ## Read their answer carefully
 
+Start from not knowing what the user understands. Notes about them, their documents and their past projects say nothing about what they understand now, so don't assume from them and don't tell the user what they "already know". What the user says they know is taken as known.
+
 Credit only what the answer shows. A concept counts as understood when the user explained it correctly, in their own words. If the summary is vague or skips something important, don't assume they meant the right thing. Ask one concrete follow-up on the weakest point, such as an example or a "what happens if…". Close a gap with a fresh example, not by repeating what you said.
 
 **Done when** the user's own summary covers the problem, the main parts, and what the work is for. If gaps remain after two tries, record them and move on.
@@ -49,10 +51,15 @@ Credit only what the answer shows. A concept counts as understood when the user 
 ## Files
 
 Write these files in the user's language:
-- **MAP.md**, from `references/map-template.md`.
+- **OVERVIEW.md**, from `references/overview-template.md`.
 - **GLOSSARY.md**, with one line per term. Later explanations reuse these words, so the user meets one vocabulary instead of five.
-- **LEDGER.md**, from `references/ledger-template.md`. Record what the user explained correctly, what was covered but not yet explained back, and what they say they already know, each with a few words of evidence.
+- **LEDGER.md**, from `references/ledger-template.md`. Record:
+  - what the user explained correctly;
+  - what was covered but not yet explained back;
+  - what they said they know.
 
-What *will* be built stays marked as expected in MAP.md until the plan is approved.
+  Give each a few words of evidence.
 
-Save the files in `docs/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
+What *will* be built stays marked as expected in OVERVIEW.md until the plan is approved.
+
+Save the files in `docs/tandem/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
