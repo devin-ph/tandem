@@ -103,7 +103,3 @@ claude plugin eval path/to/tandem --scaffold \
 ```
 
 `--scaffold` runs each case's `setup.sh`, which creates a throwaway git repo. Read those scripts before you trust them. Drop `--runs 1` to get the default three runs per case, compared against a run without the plugin.
-
-## Credits
-
-The idea of having the AI interview you comes from Matt Pocock's skills (grill-me). The ideas of verification as the basis of trust, and of writing principles as reasoning rather than rules, come from Lauren Tan's pstack. The emphasis on making you predict and explain follows Anthropic's 2026 study on AI assistance and skill formation.

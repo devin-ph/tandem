@@ -5,7 +5,7 @@ description: Interviews the user one decision at a time, pitched to what they al
 
 # Align
 
-The goal is a plan the user actually owns. They don't need to know the domain to own the decisions. They need each decision explained well enough to choose, and a sensible default when they can't. The idea of having the AI interview the user comes from Matt Pocock's grill-me; this version adds teaching for people who are new to the domain.
+The goal is a plan the user actually owns. They don't need to know the domain to own the decisions. They need each decision explained well enough to choose, and a sensible default when they can't, so the interview also teaches what each decision depends on.
 
 Talk in the user's language, reusing the GLOSSARY.md terms.
 
