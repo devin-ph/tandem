@@ -94,21 +94,3 @@ claude --plugin-dir path/to/tandem
 ```
 
 A local install reads the folder itself, so your edits apply from the next session. A GitHub install picks up new commits after `/plugin marketplace update tandem`.
-
-## Evals
-
-`evals/` holds five scenario cases:
-- a typo inside a tandem project, where `ride` should skip the full loop;
-- a brief on a topic you know nothing about;
-- the first question of an interview;
-- a debrief outside a tandem project, which should ask before creating files;
-- a defense rehearsal grounded in the project's real decisions.
-
-Run them on your own machine and credentials:
-
-```bash
-claude plugin eval path/to/tandem --scaffold \
-  --allow-tools Bash Write Edit --runs 1
-```
-
-`--scaffold` runs each case's `setup.sh`, which creates a throwaway git repo. Read those scripts before you trust them. Drop `--runs 1` to get the default three runs per case, compared against a run without the plugin.
