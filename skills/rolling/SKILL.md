@@ -1,7 +1,7 @@
 ---
 name: rolling
-description: "Start or continue the project: build the next step, check it, then walk through it."
-when_to_use: "Run it as /tandem:rolling to start a project or pick up where the last session stopped; only the user can start it. It reads the project state and does what comes next: the big picture and a plan when there are none yet, otherwise the next step of the plan. Each step is built by one agent and checked independently on the real result by another agent that never saw the builder's account. The user then goes through it so they can run it, explain it and know where to look when it breaks. Trivial edits are simply made. Works the same for code, reports and research. Add what you want done after the command, or leave it empty to continue the plan, for example '/tandem:rolling' or '/tandem:rolling build the login page'."
+description: "Build or continue the work in small steps, each independently checked and then walked through."
+when_to_use: "Run explicitly as /tandem:rolling to start a project or to resume where the previous session ended. Works out what comes next from the project state: an orientation and a plan when none exist yet, otherwise the next step of the plan. Each step is implemented by one agent and verified on the actual result by an independent agent that never sees the implementer's account. The user then goes through the step so that they can run it, explain it, and know where to look when it fails. Trivial edits are made directly, without the full cycle. Applies equally to software, writing and research projects. Takes an optional instruction, for example '/tandem:rolling add the export feature'; with no argument it continues the plan."
 argument-hint: "[what to do next, optional]"
 disable-model-invocation: true
 ---

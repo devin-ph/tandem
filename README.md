@@ -21,7 +21,7 @@ show-around  →  drafting  →  rolling  ──►  each step: tests first → 
 | `/tandem:walkthrough` | Walks you through a change before you accept it: run it, predict, get a short explanation, answer a check | "walk me through the last commit" |
 | `/tandem:pop-quiz` | Asks a few questions on earlier work: a warm-up, a pass over weak spots, or a tougher round of reviewer-style questions | "quiz me on this project" |
 
-`rolling` runs only when you call it, so it never takes over unrelated work. The other four skills are also used by `rolling`, and each one works on its own. Every skill has a short description for the `/` menu and a longer `when_to_use` that tells Claude when it fits, with example requests in English and Vietnamese.
+`rolling` runs only when you call it, so it never takes over unrelated work. The other four skills are also used by `rolling`, and each one works on its own. Every skill has a short description for the `/` menu and a longer `when_to_use` that tells Claude when it fits, with typical example requests.
 
 ## Agents
 

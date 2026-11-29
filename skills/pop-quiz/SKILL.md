@@ -1,7 +1,7 @@
 ---
 name: pop-quiz
-description: "Quick practice on earlier work: a few questions to see what stuck and what needs another look."
-when_to_use: "Use for short practice on work done earlier in a tandem project. That can be a one- or two-question warm-up at the start of a session, going back over points the user hasn't understood yet, or a tougher round where the AI asks the hard questions a strict reviewer would ask about this project's real decisions and limits, never textbook trivia. It doesn't quiz the user on what they said they already know. Example requests: 'quiz me', 'test me on this project', 'ask me the hard questions', 'ôn lại giúp tớ', 'hỏi khó tớ thử xem', 'kiểm tra xem tớ còn nhớ gì không'. Not for explaining a fresh change (use tandem:walkthrough)."
+description: "Short practice on earlier work to see what has stuck and what deserves another look."
+when_to_use: "Use for short practice on work completed earlier in a tandem project. That can be a brief warm-up at the start of a session, a focused review of points not yet understood, or a more demanding round of the probing questions a rigorous reviewer would ask about the project's actual decisions and limitations. Questions come from the project itself rather than from general theory, and topics the user has said they already know are not tested. Typical requests: 'quiz me on this project', 'what have I forgotten', 'ask me the hard questions'. To explain a recent change, use tandem:walkthrough."
 argument-hint: "[topic, optional]"
 ---
 

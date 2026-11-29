@@ -1,7 +1,7 @@
 ---
 name: walkthrough
-description: "Understand a recent change: run it, predict, get a short explanation, answer a quick check."
-when_to_use: "Use after a step has been built and checked, or whenever the user wants to understand a change before accepting it: a commit, a diff, or a file the AI just wrote. The user runs it first and predicts what will happen in a concrete case. They then get a short explanation that follows one real input through the code and says why it was done this way, and answer a question or two. Anything the explanation can't justify is raised as a problem instead of being smoothed over. It records what the user understood and what they chose to leave for later. Example requests: 'walk me through the last commit', 'what did you just change and why', 'giải thích phần vừa làm cho tớ', 'tớ chưa hiểu commit này làm gì', 'cái này chạy thế nào'. Not for a first look at a whole project (use tandem:show-around)."
+description: "Understand a recent change: run it, predict its behavior, and see how and why it works."
+when_to_use: "Use when a change should be understood before it is accepted: after a step has been built and verified, or for any recent commit, diff or generated file. The user first runs the change and predicts its behavior in a concrete case. They then get a short explanation that traces one real input through the implementation and gives the reasoning behind the approach, followed by one or two questions that confirm understanding. Anything the explanation cannot justify is flagged as an issue rather than glossed over. Records what was understood and what remains open. Typical requests: 'walk me through the last commit', 'explain what changed and why', 'help me understand this diff'. For a first look at an entire project, use tandem:show-around."
 argument-hint: "[change, commit or file, optional]"
 ---
 
