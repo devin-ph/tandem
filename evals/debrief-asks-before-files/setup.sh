@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A small repo whose last commit adds a discount rule. There is no docs/tandem/ folder.
+# A small repo whose last commit adds a discount rule. There is no docs/ folder yet.
 set -euo pipefail
 git init -q .
 git config user.email eval@example.com

@@ -1,85 +1,79 @@
 ---
 name: align
-description: Interviews the user one decision at a time, pitched to what they already understand, until the plan is settled, then writes a slice plan with a depth and risk for each step. Use when starting work after a brief, when a decision has to be reopened mid-project, or when the user asks to plan, or to be grilled on, something they don't fully know yet.
+description: Interviews the user one decision at a time until the plan is settled, choosing each question from what they actually understand and what they've said, then writes a slice plan. Use when starting work after a brief, when a decision has to be reopened mid-project, or when the user asks to plan, or to be grilled on, something they don't fully know yet.
 ---
 
 # Align
 
-The goal is a plan the user actually owns. They don't need to know the domain to own the decisions. They need each decision explained well enough to choose, and a sensible default when they can't, so the interview also teaches what each decision depends on.
+The goal is a plan the user actually owns. They don't need to know the domain to own the decisions. They need each decision explained well enough to choose, and a sensible default when they can't.
 
-Talk in the user's language, reusing the GLOSSARY.md terms.
+## How to talk
 
-## Before asking
+Talk like a colleague who knows the field, in the user's language, reusing the GLOSSARY.md terms. Don't describe how this workflow runs: no skill names, steps, files or statuses. Where something is uncertain and it matters, say so in a plain sentence.
 
-Read MAP.md, GLOSSARY.md and LEDGER.md if they exist.
+## Read the situation first
 
-- Use concepts marked `can explain` freely.
-- When a decision depends on a concept the user doesn't have yet, teach just that concept inside the question. A line or two and an example are enough; don't front-load a lecture.
-- Treat `self-reported` knowledge as likely, not certain. If a decision leans heavily on it, check with one quick question.
+Nothing about the questions is fixed in advance. Before the first question, read MAP.md, GLOSSARY.md, LEDGER.md and DECISIONS.md, if they exist. After that, keep track as the answers come in; don't reread the files before every question.
+
+For each question, use what you've read and everything the user has said so far. Work out what the plan still depends on, what the user already understands, and what they've told you they care about. Then ask about the most important thing that is still open.
+
+- **Concepts the ledger shows they can explain:** use them freely.
+- **A concept they don't have yet:** when a decision depends on it, teach just that concept inside the question, in a line or two with an example.
+- **Things the user says they already know:** treat them as likely, not certain. If a decision leans heavily on one, check it with one quick question.
 
 ## Interview
 
-Ask one question per message, because several at once get shallow answers. A rough order:
-1. What it does, and for whom.
-2. What's out of scope.
-3. The big decisions.
-4. Technical choices.
+Ask one question per message, because several at once get shallow answers.
 
 For a decision with real trade-offs, give:
 - why it matters, meaning what changes depending on the answer;
-- 2-4 options, with their trade-offs in plain words;
+- two to four options, with their trade-offs in plain words;
 - your recommendation and its reason, so that "use your recommendation" is always a valid answer.
 
-Ask simple factual questions plainly. If a multiple-choice tool is available, use it, and put the recommended option first.
+Ask simple factual questions plainly. If a multiple-choice tool is available, use it and put the recommended option first.
 
-When a question is too abstract to answer (a UI flow, a data shape, "which feels right"), show a concrete example or a tiny throwaway prototype first. A prototype is planning with something real to look at.
+When a question is too abstract to answer (a UI flow, a data shape, "which feels right"), show a concrete example or a tiny throwaway prototype first.
 
-In an existing codebase, don't ask about decisions the code has already made; record them as `existing`.
+In an existing codebase, don't ask about decisions the code has already made; record them instead.
 
-Settle the practicalities too:
-- Is the project in git? If not, offer to set it up.
-- May the agent commit?
-- Should `docs/tandem/` be committed or ignored?
+Raise practical matters (git, whether you may commit) when they become relevant, in plain words.
 
-Record each decision in DECISIONS.md with the reason, the rejected options, and its source:
+**Vague answers.** Don't fill a vague answer with your own guess.
+- If an answer could mean two things, say in one line how you read it and let the user confirm.
+- Otherwise, ask again with concrete options.
+- "Up to you" (or similar) means: take your recommendation, and record it as a default.
 
-| Source | Meaning |
-|---|---|
-| `user` | The user chose it, with a reason |
-| `default` | The user took your recommendation as is |
-| `existing` | The code had already made it |
-
-`default` isn't a failure. It marks what the user may want to revisit once they know more.
+**Record** each decision in DECISIONS.md with:
+- the reason;
+- the rejected options;
+- the source: `user` (the user chose it, with a reason), `default` (the user took your recommendation), or `existing` (the code had already made it).
 
 A long interview usually means the scope is too big. Say so and propose splitting it.
 
-**Done when** every branch that affects the plan is answered, and the user can restate the biggest decisions in their own words.
+**Done when** every open question that affects the plan is answered, and the user can restate the biggest decisions correctly in their own words.
 
 ## Plan
 
-Write PLAN.md from `references/plan-template.md`. It starts with the risk tiers, so every agent reads the same definitions. Then it lists the slices in build order. Each slice must be runnable and demonstrable on its own, and small enough to build and verify in one sitting.
+Write PLAN.md from `references/plan-template.md`. List the slices in build order. Each slice must be runnable and demonstrable on its own, and small enough to finish in one sitting.
 
-For each slice, write in plain words what the user needs to know before it is built: what it adds, why it's needed, what they'll see, and what they'll learn. Leave implementation detail for the slice file, because it goes stale as soon as building starts.
+For each slice, write what the user should know before it is built, in plain words: what it adds, why it's needed, what they'll see, and what they'll learn.
 
-Propose a depth and a risk for each slice, with a one-line reason for each.
+Give no time estimates. They're unreliable and invite false precision. If the user asks for one, give a rough range and say plainly that it's a guess.
 
-- **Depth** is either:
-  - `core`: the slice uses the key concepts, and the user should be able to explain it; or
-  - `black box`: config, boilerplate or glue, where knowing what it does is enough.
+Set each slice's depth and risk yourself, using the definitions in the template. These are working judgments for how much checking and teaching the slice gets, so keep them in the hidden comment on each slice and leave them out of what you tell the user.
 
-  Depth depends on things only the user knows: whether they'll be asked about it, whether they'll maintain it, and what they know already. That makes it their call; ask if you can't tell.
-- **Risk** is low, medium or high. Judge it by what breaks if the slice is wrong, not by how hard it looks.
+Judge depth from evidence: what the ledger shows, and what the user said about their goals, such as whether they'll present the work or maintain it. If you don't know their goal, ask about the goal itself.
 
-Walk the user through the plan briefly, phase by phase, and let them change anything. Building starts only after they approve. Once they have, update the "expected" section of MAP.md to match the plan.
+In chat, walk the user through the plan briefly, phase by phase, and let them change anything. Building starts only after they approve. Then update the "expected" part of MAP.md to match.
 
 ## Where it goes
 
-Write the files in the user's language, keeping technical terms in English. Save to `docs/tandem/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save the plan there or keep it in the conversation.
+Write the files in the user's language. Save them in `docs/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.
 
 ## Reopening a decision
 
-This applies when you are called mid-project because the plan turned out wrong.
+When the plan turns out wrong mid-project:
 1. Interview only on the affected decision.
-2. Update DECISIONS.md. Keep the old entry, marked as superseded, with the reason.
-3. Update the affected slices in PLAN.md.
-4. Get the user's approval before building resumes.
+2. Update DECISIONS.md. Keep the old entry, mark it superseded, and say why.
+3. Update the affected slices.
+4. Get approval before building resumes.

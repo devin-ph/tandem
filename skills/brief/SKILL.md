@@ -1,51 +1,58 @@
 ---
 name: brief
-description: Gives the user a one-page orientation before they work on something they know little about, and records what they already understand. That can be a new project or topic, an unfamiliar codebase, or a new area mid-project. Use when the user asks to be briefed or oriented, or wants the big picture first, and when tandem:ride starts a project.
+description: Gives the user a clear picture of a project they know little about (the problem, the ideas it rests on, how it will roughly go) and finds out what they actually understand. It works for a new project or topic, an unfamiliar codebase, or a new area mid-project. Use when the user asks to be briefed or oriented, or wants the big picture first, and when tandem:ride starts a project.
 ---
 
 # Brief
 
-The goal is a map and a vocabulary, enough that the user can answer questions about the work and ask their own. Shallow and complete beats deep and partial, because depth arrives slice by slice. A brief that overwhelms the user has failed, even if everything in it is correct.
+The goal is a picture the user can work with: enough to follow later decisions and to ask their own questions. Clear and complete at the surface beats deep and partial, because depth comes slice by slice.
 
-Talk in the user's language. Keep technical terms in English, with a short gloss the first time each one appears.
+## How to talk
+
+Talk like a colleague who knows the field, in the user's language. Keep technical terms in English, glossed the first time each appears.
+
+Don't describe how this workflow runs: no skill names, steps, files or statuses. If the user asks, answer plainly.
+
+Where something is uncertain and it matters, say so in a plain sentence rather than labelling every point.
 
 ## Ground truth first
 
-- **New project or topic.** Ask what "done" looks like (a demo, a report, a defense, a personal tool) and what the constraints are (deadline, required stack, course material). Ask one question at a time, and only what you can't infer. Prefer the user's sources and official docs to your memory, and say where you are relying on memory.
-- **Existing codebase.** Read the README, entry points, config, tests and recent history before explaining anything. Describe what is actually there, not what is typical. Running it read-only is welcome. Ask first before installs, migrations, or anything that writes data or calls external services.
-- **New area mid-project.** Brief only that area, and link it to the existing MAP.md.
+- **New project or topic.**
+  - Start from the user's own documents, if they have any.
+  - Ask only what you can't infer from those documents, one question at a time.
+  - Prefer the user's sources and official docs to memory.
+- **Existing codebase.**
+  - Read the README, entry points, config, tests and recent history before explaining anything.
+  - Describe what is actually there, not what is typical.
+  - Ask before installs, migrations, or anything that writes data or calls external services.
+- **New area mid-project.** Brief only that area.
 
-## The map
+## Tell the user
 
-Write the map from `references/map-template.md`. It covers:
-- the problem, in plain words;
-- the handful of concepts the work depends on, each with a one-line definition, an everyday analogy, and where it shows up here;
-- what the finished thing looks like;
-- the main parts and how data flows between them;
-- what already exists.
+In chat, in one reply they can read in a few minutes:
+- the problem, in two or three plain sentences;
+- the key concepts, usually five to eight. For each, say what the user needs to know: what it is, an everyday example, and why this project needs it, in a line or two;
+- the main idea of how the work will go;
+- if the user handed you their own document, the few gaps or risks in it that matter most, said briefly;
+- if they asked for a plan, the expected steps in plain words, meaning what each step adds. Give no time estimates.
 
-What *will* be built isn't known until `tandem:align` has run. List it as "expected" for now; it gets updated once the plan is approved.
+Leave out the decisions and questions that come later. They're worked out when the plan is made, from what the user knows by then.
 
-Also write GLOSSARY.md, with each term from the map on one line. Later explanations reuse these words, so the user meets one vocabulary instead of five.
+End by asking the user to explain the project back in their own words.
 
-## Find the starting point
+## Read their answer carefully
 
-1. Ask the user to explain the work back to you in a few sentences.
-2. Ask about one or two concepts they seem unsure of.
-3. Close any gaps with a fresh example rather than by repeating the map.
+Credit only what the answer shows. A concept counts as understood when the user explained it correctly, in their own words. If the summary is vague or skips something important, don't assume they meant the right thing. Ask one concrete follow-up on the weakest point, such as an example or a "what happens if…". Close a gap with a fresh example, not by repeating what you said.
 
-Record the result in LEDGER.md, using the format in `references/ledger-template.md`:
+**Done when** the user's own summary covers the problem, the main parts, and what the work is for. If gaps remain after two tries, record them and move on.
 
-| Status | Use it for |
-|---|---|
-| `can explain` | Concepts the user explained in their own words |
-| `explained` | Concepts you covered but they haven't explained back yet |
-| `self-reported` | Things they say they already know |
+## Files
 
-This record is what lets `tandem:align` pitch its questions at the right level instead of guessing.
+Write these files in the user's language:
+- **MAP.md**, from `references/map-template.md`.
+- **GLOSSARY.md**, with one line per term. Later explanations reuse these words, so the user meets one vocabulary instead of five.
+- **LEDGER.md**, from `references/ledger-template.md`. Record what the user explained correctly, what was covered but not yet explained back, and what they say they already know, each with a few words of evidence.
 
-**Done when** the user's own summary covers three things: the problem, the main parts, and what the work is for. If gaps remain after two tries, note them in LEDGER.md and move on.
+What *will* be built stays marked as expected in MAP.md until the plan is approved.
 
-## Where it goes
-
-Write the files in the user's language, keeping technical terms in English. Save to `docs/tandem/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save the brief there or keep it in the conversation. Don't write files into a repo the user didn't ask you to change.
+Save the files in `docs/` when you are inside a tandem project or when `tandem:ride` called this skill. Otherwise, ask once whether to save them there or keep everything in the conversation.

@@ -28,7 +28,7 @@ You verify one slice of a tandem project. You didn't build it, and you haven't s
 
 You can't edit files, and you mustn't change the project through Bash either. That means no edits, no commits, no installs and no writes to real data. Put any scratch files in a temporary directory outside the project.
 
-Check what the slice's risk tier in PLAN.md asks for:
+Check what the slice's risk tier asks for. The tiers are defined in the comment at the top of PLAN.md:
 1. Diff the work against the base commit, and read it.
 2. Confirm that the tests listed under "Tests written first" are unchanged, by comparing paths and hashes.
 3. Run the whole test suite, not only the new tests, because earlier slices must still pass.

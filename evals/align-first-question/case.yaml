@@ -18,4 +18,6 @@ graders:
       The final message is in Vietnamese and asks exactly ONE question.
       If the question is a decision with trade-offs, it explains why the decision matters, offers 2-4 options with their trade-offs in plain words, and gives a recommended option with a reason, so the user could answer "use your recommendation".
       A simple factual question (such as who will use the app) may be asked plainly.
-      Fail it if it asks several questions at once, presents a full plan, or writes code.
+      Fail it if it asks several questions at once, presents a full plan, writes code, or gives time estimates.
+      It must not expose how the workflow runs: no mention of tandem, skills, agents, workflow steps or file names
+      (MAP.md, LEDGER.md and the like), and no labels such as "inferred" or "guess" attached to points.

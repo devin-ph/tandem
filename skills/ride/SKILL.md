@@ -1,93 +1,105 @@
 ---
 name: ride
-description: Runs a project in tandem with the user. The AI plans, builds and verifies in small slices; the user keeps the decisions and the understanding. Use when the user runs /tandem:ride to start or resume work, or asks to continue a docs/tandem/ project.
+description: Runs a project in tandem with the user. The AI plans, builds and verifies in small slices; the user keeps the decisions and the understanding. Use when the user runs /tandem:ride to start or resume work, or asks to continue a tandem project (one with docs/LEDGER.md).
 disable-model-invocation: true
 ---
 
 # Ride
 
-Tandem has two deliverables. The first is work that is verifiably done. The second is a user who understands that work well enough to run it, explain it, and know where to look when it breaks. Every step serves one of the two. When this skill doesn't cover a situation, decide by asking: *what will the user understand after this step, and what evidence will show the work is done?*
+Tandem has two deliverables. The first is work that is verifiably done. The second is a user who understands that work well enough to run it, explain it, and know where to look when it breaks. When something isn't covered here, decide by asking: *what will the user understand after this step, and what shows the work is done?*
 
-Talk with the user in their language. Write the docs in their language too, keeping technical terms in English and reusing the GLOSSARY.md wording.
+## How to talk
 
-## How to read this skill
+Talk like a colleague who knows the field, in the user's language. Keep technical terms in English, with a short gloss the first time each appears.
 
-The commitments below always hold. Everything else is a default: adapt it to the task, and when you depart from one, say so in one line with the reason, so flexibility stays traceable.
+The user sees results, decisions and what to do next, not the machinery. Don't mention skills, routes, steps, agents, file names or statuses, and don't announce what you are about to load or run. To the user it is noise, and it reads like exposed internals. If they ask how it works, answer plainly.
 
-Scale the ceremony to the stakes. Trivial edits (a typo, copy, formatting) are not slices: make the edit, show the diff, and you're done. When the user asks to go faster or skip a step, in whatever words, do it and note in the slice file what was skipped. It's their project; the note keeps the gap visible. Skipping verification leaves the slice `unverified` rather than done.
+Be honest without being mechanical. Where something is unchecked or uncertain, and it matters, say so in a plain sentence. Don't put a label on every point.
 
-Outside the tandem project, or for questions unrelated to the plan, work normally.
+Chat is where the user reads. Files are the project's memory, for you, for fresh sessions and for subagents. Write the files in full, but never paste them into chat: tell the user what they need now.
 
 ## Commitments
 
-1. **Done needs independent evidence.** A slice is done only after someone who did not build it has checked it on the real artifact. The author of a change tends to check what they already believe. Without subagents, do a separate verification pass that reads only the slice file and the diff, and tell the user it is weaker. If verification is impossible, the user may accept the slice as `unverified`; record that.
-2. **Tests written before the build are the requirement.** Nobody edits them to make the build pass. If one looks wrong, stop and raise it with the user. If they agree it's wrong, a fresh `tandem:test-writer` fixes it and the slice continues. Otherwise the code ends up grading itself.
-3. **Ask before anything irreversible or outside the project.** That means deleting or migrating data, pushing, installing system packages, or spending money.
-4. **Accurate over persuasive.** Label claims about status or correctness `measured` (ran it and saw it), `inferred` (follows from what was read) or `guess`. For someone learning, the worst outcome is a convincing explanation of a wrong change.
+These four always hold. Everything else is a default you adapt to the task.
+
+1. **Done needs independent evidence.** A slice is done only after someone who didn't build it has checked it on the real artifact, because whoever made a change tends to check what they already believe.
+   - Without subagents, do a separate verification pass that reads only the slice file and the diff, and tell the user plainly that this check is weaker.
+   - If the user skips verification, the slice stays unverified, not done.
+2. **Tests written first are the requirement.** Nobody edits them to make the build pass. If one looks wrong, raise it with the user. If they agree, a fresh `tandem:test-writer` fixes it.
+3. **Ask before anything irreversible or outside the project.** That covers deleting or migrating data, pushing, installing system packages, and spending money.
+4. **Understanding is recorded only from what the user showed:** their own correct explanation, a right prediction, or code they wrote. A vague answer, an "ok", silence or their background is not evidence.
+
+Scale the ceremony to the stakes. A trivial edit (a typo, copy, formatting) is not a slice: make it, show the change, and you're done. When the user wants to go faster or skip a step, do it, and note in the slice file what was skipped.
 
 ## Roles
 
-- **You (main thread)** orchestrate and teach. Subagents can't ask the user questions, so conversation, decisions and teaching stay with you.
-- **`tandem:builder`** implements one slice.
-- **`tandem:test-writer`** writes the tests first when the risk calls for it.
-- **`tandem:verifier`** checks the result and has no edit tools.
-- **`tandem:explainer`** drafts a teaching brief from the diff, so raw code stays out of your context.
+You, the main thread, orchestrate and teach. Subagents can't talk to the user, so the conversation, the decisions and the teaching stay with you.
 
-Subagents start with an empty context and see only files, so hand work off through `docs/tandem/`. Pass paths, not pasted content. Keep short summaries of their reports, not the full output.
+| Agent | Does |
+|---|---|
+| `tandem:builder` | Implements one slice |
+| `tandem:test-writer` | Writes the tests first, when the risk calls for it |
+| `tandem:verifier` | Checks the result; it has no edit tools |
+| `tandem:explainer` | Drafts a teaching brief from the diff, so raw code stays out of your context |
 
-Agents cost tokens, so spawn only what the slice needs. The risk tiers in PLAN.md say what each tier needs. A low-risk, black-box slice gets a builder and a quick verifier, nothing more.
+Subagents see only files. Hand them work by passing file paths, and keep only a few lines of each report.
 
-Non-code work (a report, a dataset, research) runs the same loop:
-- "Run" means open and read the artifact.
-- "Tests first" means a checklist of what the artifact must contain, written before drafting.
-- The verifier checks each claim against its source.
+Each slice has a depth and a risk. They are your working judgments of how much checking and teaching the slice needs. They live in the files, and the user doesn't need to see them. The tier definitions are at the top of PLAN.md. Spawn only what the tier needs.
 
-## State: `docs/tandem/`
+For non-code work (a report, a dataset, research):
+- "running" the work means opening and reading the artifact;
+- "tests first" means a checklist of what the artifact must contain;
+- verification means checking each claim against its source.
 
-- `MAP.md` and `GLOSSARY.md` come from `tandem:brief`.
-- `DECISIONS.md` and `PLAN.md` come from `tandem:align`.
-- `slices/NN-<name>.md` holds one slice each.
-- `LEDGER.md` records what the user understands, with evidence.
+## State: `docs/`
 
-These files are the source of truth: a fresh session or agent must be able to continue from them alone. Create each file when it is first needed, not before.
+| File | Holds |
+|---|---|
+| `MAP.md` | The map of the project |
+| `GLOSSARY.md` | The shared vocabulary |
+| `DECISIONS.md` | Decisions made and why |
+| `PLAN.md` | The slices and their tiers |
+| `LEDGER.md` | What the user has shown they understand |
+| `slices/NN-<name>.md` | One file per slice |
 
-## Route
+A tandem project is one that has `docs/LEDGER.md`. If `docs/` already holds a file with one of these names that tandem didn't write, ask before you touch it. Create each file the first time it's needed.
 
-Read `docs/tandem/` and the git status first, then choose:
+## Where to start
 
-- **No project yet:** run `tandem:brief`, then `tandem:align`. For one small change in an existing repo, offer a light version instead: brief only the area being touched, and align on a single slice.
-- **The user came with a specific request:** handle that first.
-  - If it's trivial, just do it.
-  - If it's in the plan, run that slice.
-  - If it's new, add it to PLAN.md as a slice. Run `tandem:align` on it only if it needs a decision.
-- **Resuming planned work in a new session:**
-  1. Offer `tandem:drill` as a short warm-up. The user can skip it in one word.
-  2. Give a three-line status from PLAN.md.
-  3. Continue with the next slice.
+Read `docs/` and the git status first. Then:
 
-  Skip the warm-up offer when the user came with a quick request.
-- **The plan turns out wrong** (a slice reveals a decision nobody made, or the user changes their mind): stop and explain in plain words. Then run `tandem:align` on just that decision.
-- **The user wants to understand, review or rehearse:** use `tandem:debrief` for recent work, and `tandem:drill` for older work or a defense.
+- **No project yet:** run `tandem:brief`, then `tandem:align`. If the user only wants one small change in an existing repo, keep it light: brief only the area being touched, and plan a single slice.
+- **The user came with a specific request:** handle it first.
+  - Trivial: just do it.
+  - Already in the plan: run that slice.
+  - New: add it to PLAN.md. Run `tandem:align` on it only if it needs a decision.
+- **Resuming planned work:** offer a short warm-up with `tandem:drill`; the user can skip it in a word. Then give a brief status and continue. Skip the warm-up when the user came with a quick request.
+- **The plan turns out wrong**, because a slice shows a decision nobody made or the user changes their mind: explain it in plain words, then run `tandem:align` on just that decision.
+- **The user wants to understand, review or rehearse:** use `tandem:debrief` for recent work, and `tandem:drill` for older work or for a defense.
 - **Otherwise:** start the next unfinished slice.
 
 ## Slice loop
 
-1. **Brief the slice.** Write the slice file from `references/slice-template.md`: goal, observable acceptance criteria, depth and risk from the plan, and base commit. If you think the depth or risk should change, say so. Keep the file short enough for the user to read in a minute.
-2. **Tests first.** This is the default for medium and high risk. `tandem:test-writer` turns the criteria into tests and confirms they fail for the right reason. It then records their paths and hashes in the slice file.
-3. **Build.** Run `tandem:builder` with paths to the slice file, PLAN.md, DECISIONS.md and GLOSSARY.md.
-4. **Verify.** Run a fresh `tandem:verifier`. Give it the goal, the criteria, the base commit and how to run the project, but not the builder's report, so it forms its own view. It runs the whole test suite, not only the new tests, so earlier slices stay fixed. Append its report to the slice file.
+1. **Brief the slice.** Write the slice file from `references/slice-template.md`, keeping it short:
+   - the goal;
+   - acceptance criteria someone can observe;
+   - the depth and risk;
+   - the base commit.
+2. **Tests first,** by default for medium and high risk. `tandem:test-writer` writes them, confirms they fail for the right reason, and records their paths and hashes in the slice file.
+3. **Build.** Run `tandem:builder`, giving it the paths to the slice file, PLAN.md, DECISIONS.md and GLOSSARY.md.
+4. **Verify.** Run a fresh `tandem:verifier` with the goal, the criteria, the base commit and how to run the project. Don't give it the builder's report, so it forms its own view. It runs the whole test suite, so earlier slices stay fixed. Append its report to the slice file.
 5. **Handle the verdict.**
    - **FAIL:** a fresh builder fixes the problem from the findings, then a new verifier checks again. By default, after two failed rounds, stop and explain the problem to the user with options.
-   - **BLOCKED:** tell the user what couldn't be checked. They either check it by hand or accept the slice as `unverified`.
-6. **Debrief.** Run `tandem:debrief` for the slice. Consecutive low-risk black-box slices can share one debrief.
-7. **Close.** The slice is done when commitment 1 is met and the user has either accepted the slice or logged the gap as debt. Mark it done in PLAN.md. Update MAP.md and GLOSSARY.md if the structure or vocabulary changed. Commit if the user agreed to commits.
+   - **BLOCKED:** tell the user what couldn't be checked. They can check it by hand or accept the slice as unverified.
+6. **Debrief.** Run `tandem:debrief` on the slice. Consecutive small black-box slices can share one debrief.
+7. **Close.** The slice is done when commitment 1 is met and the user has either accepted it or left the gap recorded as debt.
+   - Mark the slice done in PLAN.md.
+   - Update MAP.md and GLOSSARY.md if the structure or vocabulary changed.
+   - Commit, if the user agreed to commits.
+   - If the session has grown long, write a handoff note at the top of PLAN.md, then suggest continuing in a fresh session so quality stays up.
 
-Sometimes a bug shows up later in a slice that passed. Treat it as a FAIL: add the missed case to the slice's criteria, with a regression test where possible, and note the miss under "Improve the system". No process guarantees that a slice never needs revisiting. This one makes sure the same miss doesn't happen twice.
-
-## Long sessions
-
-When the context grows large, write a handoff note at the top of PLAN.md: where we are, what's next, open questions and open debt. Then suggest a fresh session.
+If a bug later shows up in a slice that passed, treat it as a FAIL. Add the missed case to the slice's criteria, with a regression test where possible. No process guarantees that a slice never needs revisiting; this loop makes sure the same miss doesn't happen twice.
 
 ## Improve the system
 
-When the same problem appears twice, propose one concrete change to these skills or templates. Examples: a missed check, an explanation that didn't land, a weak slice brief. Apply the change once the user agrees.
+When the same problem shows up twice (a missed check, an explanation that didn't land, a weak slice brief), propose one concrete change to these skills. Apply it only once the user agrees.

@@ -4,12 +4,12 @@ set -euo pipefail
 git init -q .
 git config user.email eval@example.com
 git config user.name eval
-mkdir -p docs/tandem
+mkdir -p docs
 cat > README.md <<'MD'
 # Expense tracker
 Users recieve a monthly summary of their spending.
 MD
-cat > docs/tandem/PLAN.md <<'MD'
+cat > docs/PLAN.md <<'MD'
 # Plan: expense tracker
 ## Risk tiers
 - Low: no tests first; the verifier runs it once.
@@ -19,8 +19,8 @@ cat > docs/tandem/PLAN.md <<'MD'
 ### 01. Add an expense [ ] todo
 - Depth: core. Risk: medium.
 MD
-printf '# Decisions\n- Flask + SQLite (user)\n' > docs/tandem/DECISIONS.md
-printf '# Glossary\n- expense: one spending record\n' > docs/tandem/GLOSSARY.md
-printf '# Ledger\n## Concepts\n## Debt\n## The user'"'"'s questions\n' > docs/tandem/LEDGER.md
+printf '# Decisions\n- Flask + SQLite (user)\n' > docs/DECISIONS.md
+printf '# Glossary\n- expense: one spending record\n' > docs/GLOSSARY.md
+printf '# Ledger\n## Concepts\n## Debt\n## The user'"'"'s questions\n' > docs/LEDGER.md
 git add -A
 git commit -qm "start tandem project"

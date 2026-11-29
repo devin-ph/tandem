@@ -15,7 +15,7 @@ brief  →  align  →  ride  ──►  slice: test-first → build → verify 
 
 | Skill | Use it to | You can say |
 |---|---|---|
-| `/tandem:brief` | Get a one-page map and glossary before you start, and record what you already know | "brief me on this codebase first" |
+| `/tandem:brief` | Get the big picture before you start: the problem, the key ideas and what each means for you | "brief me on this codebase first" |
 | `/tandem:align` | Be interviewed one decision at a time, with options and a recommended default, then get a slice plan | "help me plan this, ask me one question at a time" |
 | `/tandem:ride` | Start or resume a project. It routes to the other skills and runs the slice loop. | `/tandem:ride build the login page` |
 | `/tandem:debrief` | Understand a change before accepting it: run it, predict, get a short explanation, answer a check | "walk me through the last commit" |
@@ -36,20 +36,29 @@ The main thread orchestrates and teaches: it holds the conversation and asks you
 
 ## State
 
-Everything lives in `docs/tandem/` inside your project, so any fresh session or agent can pick up from the files:
+Everything lives in `docs/` inside your project, so any fresh session or agent can pick up from the files. You don't need to open them: everything you need to read comes to you in chat. A project counts as a tandem project once `docs/LEDGER.md` exists.
 
 | File | Written by | Holds |
 |---|---|---|
 | `MAP.md` | brief | Problem, core concepts, parts and flow, what exists |
 | `GLOSSARY.md` | brief, updated as you go | One vocabulary for the whole project |
 | `DECISIONS.md` | align | Each decision, its reason, rejected options, and whether it was yours, a default, or already in the code |
-| `PLAN.md` | align | Risk tiers, then slices with depth (core or black box) and risk |
+| `PLAN.md` | align | The slices in plain words, with the agent-only notes (depth, risk) kept in hidden comments |
 | `slices/NN-*.md` | ride | Each slice's brief, test, builder, verifier and debrief reports |
 | `LEDGER.md` | brief, debrief, drill | What you understand (with evidence), your comprehension debt, your questions |
 
 ## Design notes
 
-- **Few commitments, many defaults.** Four things always hold: done needs independent evidence, pre-written tests are the requirement, nothing irreversible happens without asking, and claims are labelled `measured`, `inferred` or `guess`. Everything else is a default the agent adapts. When it departs from a default, it says so in one line.
+- **Few commitments, many defaults.** Four things always hold:
+  - done needs independent evidence;
+  - pre-written tests are the requirement;
+  - nothing irreversible happens without asking;
+  - your understanding is recorded only from what you showed. A vague answer, an "ok" or silence never counts.
+
+  Everything else is a default the agent adapts to the situation.
+- **No machinery in the conversation.** Replies talk about your project, not about skills, steps, agents or files. Uncertainty is said in plain words where it matters, not stamped on every point.
+- **Questions are chosen in the moment.** Nothing is scripted ahead: each question comes from what you've shown you understand and what you've said you care about.
+- **No time estimates.** Plans say what each step adds, not how many weeks it takes.
 - **Reasons, not rules.** Every instruction carries its purpose, so the agent can make the right call in cases the text never mentions.
 - **Ceremony scales with stakes.** A typo is not a slice. A low-risk slice gets a builder and a quick check. A high-risk one gets tests first, edge cases and your review of the plan.
 - **One question for unclear cases.** *What will the user understand after this step, and what evidence shows the work is done?*
