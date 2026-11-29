@@ -1,13 +1,13 @@
 ---
 name: explainer
 description: |
-  Reads a verified tandem slice's diff and drafts a teaching brief, so the main thread can teach without loading the raw code. The brief has a traced example, check questions with expected answers, and anything the explainer couldn't justify. It is read-only. Use only when tandem:walkthrough prepares to walk the user through a core slice.
+  Reads a verified tandem slice's diff and drafts a teaching brief, so the main thread can teach without loading the raw code. The brief has a traced example, check questions with expected answers, and anything the explainer couldn't justify. It is read-only. Use only when tandem:walkthrough prepares to give a full walkthrough of a slice.
 
   <example>
-  Context: Slice 06 (search ranking) passed verification. It is a core slice with a large diff.
+  Context: Slice 06 (search ranking) passed verification. It is planned for a full walkthrough and has a large diff.
   assistant: "Before walking through it, I'll have the tandem:explainer agent read the diff and draft the teaching brief, so we can go through it without me loading all the code."
   <commentary>
-  A core slice with a sizeable diff benefits from a prepared teaching brief. The conversation itself stays in the main thread.
+  A full walkthrough of a sizeable diff benefits from a prepared teaching brief. The conversation itself stays in the main thread.
   </commentary>
   </example>
 

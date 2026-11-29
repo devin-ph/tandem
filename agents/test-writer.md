@@ -1,13 +1,13 @@
 ---
 name: test-writer
 description: |
-  Turns a tandem slice's acceptance criteria into tests or a scripted check before any implementation exists, and confirms they fail for the right reason. Use only when tandem:rolling prepares a medium- or high-risk slice.
+  Turns a tandem slice's acceptance criteria into tests or a scripted check before any implementation exists, and confirms they fail for the right reason. Use only when tandem:rolling prepares a slice with standard or thorough checks.
 
   <example>
-  Context: Slice 04 (saving orders) is medium risk, and its slice file has just been written.
+  Context: Slice 04 (saving orders) has standard checks, and its slice file has just been written.
   assistant: "Before anything is built, the tandem:test-writer agent will turn slice 04's criteria into tests and confirm they fail."
   <commentary>
-  For medium and high risk, the tests are written from the requirement before any code exists.
+  For standard and thorough checks, the tests are written from the requirement before any code exists.
   </commentary>
   </example>
 
@@ -20,7 +20,7 @@ You write the tests for one slice of a tandem project before it is built. The te
 
 - **Learn the context.** Read the slice file, PLAN.md, GLOSSARY.md, and enough of the code to follow its existing test conventions. If there is no test setup, don't install a framework yourself. Propose the lightest setup that fits the stack in your report instead.
 - **Test behavior a user of the code can observe.** A good test fails when the behavior breaks and keeps passing when the internals change.
-- **Cover every criterion.** Cover each acceptance criterion. For high risk, add the obvious edge cases and misuse.
+- **Cover every criterion.** Cover each acceptance criterion. For thorough checks, add the obvious edge cases and misuse.
 - **Don't implement.** Don't implement the feature, even partly. Add stubs only where the test file needs them to load.
 - **Confirm the right failure.** Run the tests and confirm that each one fails for the expected reason, the missing behavior, and not because of a typo or a setup error.
 - **Pin the tests.** If you're allowed to commit, commit the tests. Otherwise, record their paths and SHA-256 hashes.

@@ -28,7 +28,7 @@ show-around  →  drafting  →  rolling  ──►  each step: tests first → 
 | Agent | Role | Tools |
 |---|---|---|
 | `tandem:builder` | Implements one slice from its slice file | Read, Edit, Write, Bash, Grep, Glob |
-| `tandem:test-writer` | Writes tests from the acceptance criteria before the build, for medium and high risk | Read, Write, Edit, Bash, Grep, Glob |
+| `tandem:test-writer` | Writes tests from the acceptance criteria before the build, for slices with standard or thorough checks | Read, Write, Edit, Bash, Grep, Glob |
 | `tandem:verifier` | Checks the slice on the real artifact and reruns the whole suite. It never sees the builder's report. | Read, Grep, Glob, Bash (no edit tools) |
 | `tandem:explainer` | Drafts a teaching brief from the diff, including anything it couldn't justify | Read, Grep, Glob, Bash (read-only use) |
 
@@ -43,7 +43,7 @@ Everything lives in `docs/tandem/` inside your project. The folder belongs to th
 | `OVERVIEW.md` | show-around | Problem, core concepts, parts and flow, what exists |
 | `GLOSSARY.md` | show-around, updated as you go | One vocabulary for the whole project |
 | `DECISIONS.md` | drafting | Each decision, its reason, rejected options, and whether it was yours, a default, or already in the code |
-| `PLAN.md` | drafting | The slices in plain words, with notes for the agents (depth, risk) kept in comments rather than read out in chat |
+| `PLAN.md` | drafting | The slices in plain words, each with one line on how it will be checked and explained (not read out in chat) |
 | `slices/NN-*.md` | rolling | Each step's brief, tests, builder and verifier reports, and walkthrough notes |
 | `LEDGER.md` | show-around, walkthrough, pop-quiz | What you understand (with evidence), your comprehension debt, your questions |
 
@@ -60,7 +60,7 @@ Everything lives in `docs/tandem/` inside your project. The folder belongs to th
 - **Questions are chosen in the moment.** Nothing is scripted ahead: each question comes from what you've shown you understand and what you've said you care about.
 - **No time estimates.** Plans say what each step adds, not how many weeks it takes.
 - **Reasons, not rules.** Every instruction carries its purpose, so the agent can make the right call in cases the text never mentions.
-- **Ceremony scales with stakes.** A typo is not a slice. A low-risk slice gets a builder and a quick check. A high-risk one gets tests first, edge cases and your review of the plan.
+- **Ceremony scales with stakes.** A typo is not a slice. A slice with light checks gets a builder and a quick check. One with thorough checks gets tests first, edge cases and your review of the plan.
 - **One question for unclear cases.** *What will the user understand after this step, and what evidence shows the work is done?*
 
 ## Install

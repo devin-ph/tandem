@@ -3,14 +3,14 @@
 - **Goal:** one sentence a newcomer understands.
 - **Acceptance criteria:** observable, meaning what the user will see or what a test proves.
   - [ ] ...
-- **Depth:** core | black box, with the reason.
-- **Risk:** low | medium | high, naming what breaks if this is wrong.
+- **Checks:** light | standard | thorough, naming what breaks if this is wrong.
+- **Walkthrough:** full | brief, with the reason.
 - **Base:** commit `<hash>`. Without git, list the hashes of the files likely touched.
 - **Likely files:** ...
 - **How to run:** exact commands or clicks.
 
 ## Tests written first
-Paths with their hashes or the commit. Otherwise write "none: low risk".
+Paths with their hashes or the commit. Otherwise write "none: light checks".
 
 ## Builder report
 Files changed · how to run · what it checked · what it is unsure of.

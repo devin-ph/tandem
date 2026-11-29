@@ -64,9 +64,9 @@ For each slice, write what the user should know before it is built, in plain wor
 
 Give no time estimates. They're unreliable and invite false precision. If the user asks for one, give a rough range and say plainly that it's a guess.
 
-Set each slice's depth and risk yourself, using the definitions in the template. These are working judgments for how much checking and teaching the slice gets, so keep them in the comment on each slice and don't read them out in chat. If the user asks about them, explain plainly.
+Set each slice's check and walkthrough levels yourself, using the definitions in the template, and write them on the slice's line with a short reason. They describe how the slice will be checked and explained, not the user, so word them that way. Don't read them out in chat; if the user asks, explain plainly.
 
-Judge depth from evidence: what the ledger shows, and what the user said about their goals, such as whether they'll present the work or maintain it. If you don't know their goal, ask about the goal itself. If the user asks for more or less explanation on a step, their choice wins.
+Judge the walkthrough level from evidence: what the ledger shows, and what the user said about their goals, such as whether they'll present the work or maintain it. If you don't know their goal, ask about the goal itself. If the user asks for more or less explanation on a step, their choice wins.
 
 In chat, walk the user through the plan briefly, phase by phase, and let them change anything. Building starts only after they approve. Then update the "expected" part of OVERVIEW.md to match.
 

@@ -49,13 +49,13 @@ You, the main thread, orchestrate and teach. Subagents can't talk to the user, s
 | Agent | Does |
 |---|---|
 | `tandem:builder` | Implements one slice |
-| `tandem:test-writer` | Writes the tests first, when the risk calls for it |
+| `tandem:test-writer` | Writes the tests first, when the check level calls for it |
 | `tandem:verifier` | Checks the result; it has no edit tools |
 | `tandem:explainer` | Drafts a teaching brief from the diff, so raw code stays out of your context |
 
 Subagents see only files. Hand them work by passing file paths, and keep only a few lines of each report.
 
-Each slice has a depth and a risk. They are your working judgments of how much checking and teaching the slice needs. They live in the files, and the user doesn't need to see them. The tier definitions are at the top of PLAN.md. Spawn only what the tier needs.
+Each slice has a check level and a walkthrough level, set when the plan was made: your working judgment of how much checking and teaching it needs. They're on the slice's line in PLAN.md and defined at the top of that file. Don't read them out in chat; if the user asks, explain plainly, and if they want more or less, theirs wins. Spawn only what the level needs.
 
 For non-code work (a report, a dataset, research):
 - "running" the work means opening and reading the artifact;
@@ -96,15 +96,15 @@ Read `docs/tandem/` and the git status first. Then:
 1. **Brief the slice.** Write the slice file from `references/slice-template.md`, keeping it short:
    - the goal;
    - acceptance criteria someone can observe;
-   - the depth and risk;
+   - the check and walkthrough levels;
    - the base commit.
-2. **Tests first,** by default for medium and high risk. `tandem:test-writer` writes them, confirms they fail for the right reason, and records their paths and hashes in the slice file.
+2. **Tests first,** by default for standard and thorough checks. `tandem:test-writer` writes them, confirms they fail for the right reason, and records their paths and hashes in the slice file.
 3. **Build.** Run `tandem:builder`, giving it the paths to the slice file, PLAN.md, DECISIONS.md and GLOSSARY.md.
 4. **Verify.** Run a fresh `tandem:verifier` with the goal, the criteria, the base commit and how to run the project. Don't give it the builder's report, so it forms its own view. It runs the whole test suite, so earlier slices stay fixed. Append its report to the slice file.
 5. **Handle the verdict.**
    - **FAIL:** a fresh builder fixes the problem from the findings, then a new verifier checks again. By default, after two failed rounds, stop and explain the problem to the user with options.
    - **BLOCKED:** tell the user what couldn't be checked. They can check it by hand or accept the slice as unverified.
-6. **Walk through it.** Run `tandem:walkthrough` on the slice. Consecutive small black-box slices can share one walkthrough.
+6. **Walk through it.** Run `tandem:walkthrough` on the slice. Consecutive small slices with a brief walkthrough can share one.
 7. **Close.** The slice is done when commitment 1 is met and the user has either accepted it or left the gap recorded as debt.
    - Mark the slice done in PLAN.md.
    - Update OVERVIEW.md and GLOSSARY.md if the structure or vocabulary changed.

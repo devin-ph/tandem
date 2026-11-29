@@ -19,19 +19,19 @@ Where something is uncertain and it matters, say so in a plain sentence.
 
 Number your questions Q1, Q2, … so the user can answer one by its number or come back to it later. Send several together only when each stands on its own, and no more than three; if one answer would give away or change another question, wait for it.
 
-Scale everything to the work. A core slice with new concepts gets the full walkthrough. A small black-box change gets what it does and where to look.
+Scale everything to the work. A slice planned for a full walkthrough gets everything below. One planned as brief, or a small change outside a plan, gets what it does and where to look.
 
 ## Prepare
 
 - **Read the slice file and LEDGER.md.** Outside a tandem slice, work from the change the user points to, or from the last commit.
-- **Get the material for a big core slice.** For a core slice with a sizeable diff, spawn `tandem:explainer` (when subagents are available) for a teaching brief, and save it in the slice file. Otherwise, read the diff yourself.
-- **Aim the questions with the ledger.** Skip what the user has explained well or said they know. Focus on what is new and core, and on any wrong idea noted in the evidence that this change touches.
+- **Get the material for a big slice.** For a full walkthrough of a sizeable diff, spawn `tandem:explainer` (when subagents are available) for a teaching brief, and save it in the slice file. Otherwise, read the diff yourself.
+- **Aim the questions with the ledger.** Skip what the user has explained well or said they know. Focus on what is new and central, and on any wrong idea noted in the evidence that this change touches.
 
 ## Run
 
 Give the user exact steps to run or see the result, and wait for them to say what they saw. If they can't run it, fix that first: someone who can't run the work can't check it.
 
-## Predict (core work)
+## Predict (full walkthrough)
 
 Before explaining, ask one question about what will happen in a concrete case. A wrong guess is useful, because it shows where to aim the explanation.
 
@@ -48,7 +48,7 @@ Explaining to a newcomer is also a review. If you reach a line or a choice you c
 
 ## Check
 
-Ask about two questions for core work and one for a black-box change. Prefer questions the explanation didn't answer directly:
+Ask about two questions in a full walkthrough and one in a brief one. Prefer questions the explanation didn't answer directly:
 - **change:** "to add Y, which file changes?"
 - **break:** "what breaks if we remove this?"
 - **why:** "why is Z needed here?"
@@ -62,7 +62,7 @@ If the user is stuck, offer multiple choice. Keep the options similar in length,
 
 If an explanation doesn't land twice, switch approach; `references/teaching-moves.md` lists ways to do it. If it still doesn't land, offer to leave the point for later and move on. Pushing further tends to frustrate more than it teaches.
 
-For core work, offer a hands-on step but never require it. Leave one small piece of the key logic as `TODO(human)` with hints, then review what they write.
+In a full walkthrough, offer a hands-on step but never require it. Leave one small piece of the key logic as `TODO(human)` with hints, then review what they write.
 
 ## Accept or leave debt
 
